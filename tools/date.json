@@ -1,1 +1,792 @@
-{"CATEGORII":["Instalații sanitare","Electrice","Construcții și renovări","Zugrăveli și finisaje","Tâmplărie și mobilă","Lăcătușerie","Electrocasnice","Centrale și climatizare","Acoperișuri","Curățenie","Grădinărit","Mutări și transport","IT și electronice","Altele"],"ICONS":{"Instalații sanitare":"<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.5-.7-.7-2.5z\"/>","Electrice":"<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>","Construcții și renovări":"<path d=\"M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6\"/>","Zugrăveli și finisaje":"<rect x=\"3\" y=\"3\" width=\"14\" height=\"6\" rx=\"1.5\"/><path d=\"M17 6h3v6h-8v3\"/><rect x=\"10.5\" y=\"15\" width=\"3\" height=\"6\" rx=\"1\"/>","Tâmplărie și mobilă":"<path d=\"M5 11V5h14v6M3 11h18v5H3zM5 16v4M19 16v4\"/>","Lăcătușerie":"<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M16 7l3 3M14 9l2 2\"/>","Electrocasnice":"<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M4 7h16\"/><circle cx=\"12\" cy=\"14\" r=\"4\"/>","Centrale și climatizare":"<path d=\"M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z\"/>","Acoperișuri":"<path d=\"M2 12 12 4l10 8M5 15l7-5.5 7 5.5M5 15v6h14v-6\"/>","Curățenie":"<path d=\"M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6\"/>","Grădinărit":"<path d=\"M5 19C5 10 10 5 20 4c-1 10-6 15-15 15zM5 19l8-8\"/>","Mutări și transport":"<path d=\"M2 6h11v10H2zM13 9h5l3 3v4h-8\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/>","IT și electronice":"<rect x=\"4\" y=\"4\" width=\"16\" height=\"11\" rx=\"1.5\"/><path d=\"M2 19h20\"/>","Altele":"<circle cx=\"5\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"19\" cy=\"12\" r=\"1.5\"/>"},"ORASE":["București","Cluj-Napoca","Timișoara","Iași","Constanța","Craiova","Brașov","Galați","Ploiești","Oradea","Sibiu","Arad","Bacău","Pitești","Suceava","Târgu Mureș","Baia Mare","Buzău"],"ESTIMARI":{"Instalații sanitare":[["Înlocuire baterie sau robinet",150,300],["Desfundare scurgere",150,350],["Montaj vas WC",250,450]],"Electrice":[["Priză sau întrerupător nou (buc.)",60,120],["Montaj corp de iluminat",80,150],["Diagnoză: sare siguranța",150,300]],"Construcții și renovări":[["Renovare baie ~4 mp, manoperă",6000,11000],["Pereți din rigips (mp)",60,110],["Șapă (mp)",35,60]],"Zugrăveli și finisaje":[["Zugrăvit lavabil (mp)",12,25],["Glet și șlefuit (mp)",20,35],["Montaj tapet (mp)",25,45]],"Tâmplărie și mobilă":[["Reglaj ușă sau fereastră termopan",100,200],["Montaj mobilă din kit (piesă)",150,400],["Schimbat garnituri (ușă)",120,250]],"Lăcătușerie":[["Deblocare ușă",150,300],["Schimbat yală",120,250],["Montaj încuietoare suplimentară",150,300]],"Electrocasnice":[["Mașină de spălat: pompă evacuare",200,400],["Frigider: diagnoză și încărcare freon",250,500],["Montaj plită sau cuptor",100,200]],"Centrale și climatizare":[["Revizie centrală termică",150,300],["Igienizare aer condiționat (buc.)",150,250],["Montaj aer condiționat 12000 BTU",600,1000]],"Acoperișuri":[["Reparație infiltrație locală",500,2000],["Curățat jgheaburi (ml)",10,25],["Înlocuire țigle sparte (buc.)",30,80]],"Curățenie":[["Curățenie generală (mp)",8,15],["Curățenie după constructor (mp)",12,20],["Spălat geamuri (fereastră)",30,60]],"Grădinărit":[["Tuns gazon (mp)",1,2],["Tuns gard viu (ml)",10,25],["Toaletare pom",100,300]],"Mutări și transport":[["Transport local, 2 oameni + dubă",300,700],["Mutare garsonieră în oraș",600,1200],["Dus mobilier la ghenă / reciclare",150,350]],"IT și electronice":[["Reinstalare Windows",100,200],["Curățare laptop și pastă termică",120,250],["Configurare rețea Wi-Fi",100,200]],"Altele":[["Ora de lucru, meseriaș general",60,120]]},"REGULI":[{"cat":"Centrale și climatizare","kw":["gaz","miros de gaz"],"diag":"Posibilă scurgere de gaz","cauze":["Racord slăbit la aragaz sau centrală","Garnitură uzată la contor","Furtun de gaz fisurat"],"urg":"urgent","sig":"Închide robinetul de gaz, deschide geamurile, nu aprinde lumina și nu folosi telefonul în încăpere. Sună la 112 sau la distribuitorul de gaz.","meserias":"instalator autorizat ANRE pentru gaz","pi":0,"w":5},{"cat":"Instalații sanitare","kw":["inund","spart","curge mult","tasneste","izbucneste","teava sparta"],"diag":"Țeavă sau racord spart","cauze":["Țeavă veche corodată","Racord flexibil fisurat","Robinet de trecere defect"],"urg":"urgent","sig":"Oprește apa de la robinetul general și scoate din priză aparatele din zona udă.","meserias":"instalator","pi":0,"w":4},{"cat":"Instalații sanitare","kw":["picura","curge","robinet","baterie","sifon","teava","apa","scurge","chiuveta","dus","cada"],"diag":"Scurgere la robinet, sifon sau racord","cauze":["Cartuș sau garnitură uzată la baterie","Sifon slăbit sau fisurat","Racord flexibil uzat"],"urg":"saptamana","sig":"Pune un vas sub scurgere și închide robinetul de sub chiuvetă dacă există.","meserias":"instalator","pi":0,"w":1},{"cat":"Instalații sanitare","kw":["infundat","desfund","nu se scurge","scurge greu","canal","miros de canal"],"diag":"Scurgere înfundată","cauze":["Depuneri de grăsime sau păr în sifon","Coloană de canalizare înfundată","Ventilație a canalizării blocată"],"urg":"saptamana","sig":"Nu turna soda caustică peste apă stătătoare; poate stropi.","meserias":"instalator","pi":1,"w":2},{"cat":"Instalații sanitare","kw":["wc","vas","rezervor","bazin","toaleta"],"diag":"Defect la rezervorul sau vasul WC","cauze":["Flotor sau mecanism de umplere defect","Garnitură de etanșare uzată","Vas fisurat"],"urg":"saptamana","sig":"Închide robinetul de alimentare al rezervorului dacă apa curge continuu.","meserias":"instalator","pi":2,"w":2},{"cat":"Electrice","kw":["scantei","miros de ars","fum","ars","se topeste","electrocut"],"diag":"Scurtcircuit sau supraîncălzire în instalație","cauze":["Contact slăbit într-o priză sau doză","Cablu subdimensionat","Aparat defect cu izolație deteriorată"],"urg":"urgent","sig":"Oprește siguranța circuitului sau tabloul general și nu atinge priza sau aparatul.","meserias":"electrician autorizat ANRE","pi":2,"w":5},{"cat":"Electrice","kw":["siguranta","sare","priza","intrerupator","curent","tablou","nu merge lumina","sigurante","diferential"],"diag":"Defect pe un circuit electric","cauze":["Aparat cu scurgere la masă care declanșează diferențialul","Circuit supraîncărcat","Priză sau întrerupător defect"],"urg":"saptamana","sig":"Scoate din priză aparatele de pe circuitul afectat și reconectează-le pe rând ca să vezi care declanșează siguranța.","meserias":"electrician autorizat","pi":2,"w":1},{"cat":"Electrice","kw":["bec","lustra","lumina","spot","corp de iluminat","led"],"diag":"Montaj sau defect la iluminat","cauze":["Bec sau sursă LED arsă","Dulie sau conexiune slăbită","Întrerupător defect"],"urg":"normal","sig":"Oprește siguranța circuitului înainte să umbli la corpul de iluminat.","meserias":"electrician","pi":1,"w":1},{"cat":"Centrale și climatizare","kw":["centrala","calorifer","caldura","apa calda","nu incalzeste","boiler","frig","presiune"],"diag":"Defect la centrala termică sau la circuitul de încălzire","cauze":["Presiune scăzută în instalație","Aer în calorifere","Senzor sau pompă de circulație defectă"],"urg":"saptamana","sig":"Verifică presiunea pe manometrul centralei (normal 1–2 bar). Dacă simți miros de gaz, închide robinetul de gaz.","meserias":"tehnician autorizat ISCIR pentru centrale","pi":0,"w":2},{"cat":"Centrale și climatizare","kw":["aer conditionat","clima","ac ","aparat de aer","nu raceste","picura apa din aer"],"diag":"Aparatul de aer condiționat are nevoie de igienizare sau verificare","cauze":["Filtre și schimbător murdare","Lipsă de freon","Furtun de condens înfundat"],"urg":"normal","sig":"Oprește aparatul dacă picură apă pe pereți sau pe prize.","meserias":"tehnician frigotehnist","pi":1,"w":2},{"cat":"Lăcătușerie","kw":["blocat","nu pot intra","cheie","yala","incuietoare","butuc","am ramas afara","usa nu se deschide"],"diag":"Încuietoare blocată sau yală defectă","cauze":["Cheie ruptă sau uzată","Butuc (yală) defect","Mecanism de închidere dereglat"],"urg":"urgent","sig":"Nu forța cheia; poți rupe butucul și crește costul.","meserias":"lăcătuș","pi":0,"w":2},{"cat":"Tâmplărie și mobilă","kw":["termopan","fereastra","geam","balama","usa","trage curent","dulap","mobila","pat","montaj","bucatarie","sertar"],"diag":"Reglaj sau montaj de tâmplărie ori mobilă","cauze":["Balamale dereglate","Garnituri uzate","Feronerie slăbită"],"urg":"normal","sig":"","meserias":"tâmplar sau montator","pi":0,"w":1},{"cat":"Electrocasnice","kw":["masina de spalat","frigider","cuptor","plita","aragaz","congelator","uscator","masina de vase","nu evacueaza","nu centrifugheaza","nu raceste"],"diag":"Defect la un aparat electrocasnic","cauze":["Pompă de evacuare sau filtru înfundat","Termostat sau senzor defect","Placă electronică defectă"],"urg":"saptamana","sig":"Scoate aparatul din priză până vine tehnicianul.","meserias":"tehnician de electrocasnice","pi":0,"w":2},{"cat":"Zugrăveli și finisaje","kw":["zugrav","vopsi","perete","glet","tapet","lavabil","mucegai","igrasie","fisura"],"diag":"Lucrare de finisaje sau tratare a pereților","cauze":["Umezeală și condens (pentru mucegai)","Tencuială degradată","Strat vechi de vopsea care se cojește"],"urg":"normal","sig":"La mucegai, aerisește des și caută sursa de umezeală înainte de zugrăvit.","meserias":"zugrav","pi":0,"w":1},{"cat":"Acoperișuri","kw":["acoperis","tigla","jgheab","burlan","ploua in casa","infiltr","pod","tabla"],"diag":"Infiltrație sau defect la acoperiș","cauze":["Țigle sparte sau deplasate","Jgheaburi înfundate","Hidroizolație degradată"],"urg":"saptamana","sig":"Pune vase sub picurare și mută obiectele de valoare din zonă.","meserias":"dulgher sau tinichigiu","pi":0,"w":2},{"cat":"Construcții și renovări","kw":["renov","gresie","faianta","rigips","sapa","baie complet","amenajare","demolare","zidarie"],"diag":"Lucrare de renovare","cauze":["Necesită deviz la fața locului"],"urg":"normal","sig":"","meserias":"echipă de renovări","pi":0,"w":1},{"cat":"Curățenie","kw":["curatenie","curat","geamuri","dupa constructor","spalat","covor","canapea"],"diag":"Serviciu de curățenie","cauze":[],"urg":"normal","sig":"","meserias":"firmă sau persoană de curățenie","pi":0,"w":1},{"cat":"Grădinărit","kw":["gazon","iarba","gradina","pom","gard viu","tuns","defrisare","irigat"],"diag":"Lucrare de grădinărit","cauze":[],"urg":"normal","sig":"","meserias":"grădinar","pi":0,"w":1},{"cat":"Mutări și transport","kw":["mutare","mut","transport","duba","carat","mobilier de dus"],"diag":"Mutare sau transport","cauze":[],"urg":"normal","sig":"","meserias":"echipă de mutări","pi":0,"w":1},{"cat":"IT și electronice","kw":["laptop","calculator","pc","wifi","internet","router","imprimanta","windows","virus","televizor"],"diag":"Problemă de IT sau electronice","cauze":["Configurare greșită","Software corupt","Componentă defectă"],"urg":"normal","sig":"Fă o copie a datelor importante înainte de reparație.","meserias":"tehnician IT","pi":0,"w":1}]}
+{
+ "CATEGORII": [
+  "Instalații sanitare",
+  "Electrice",
+  "Construcții și renovări",
+  "Zugrăveli și finisaje",
+  "Tâmplărie și mobilă",
+  "Lăcătușerie",
+  "Electrocasnice",
+  "Centrale și climatizare",
+  "Acoperișuri",
+  "Curățenie",
+  "Grădinărit",
+  "Mutări și transport",
+  "IT și electronice",
+  "Altele"
+ ],
+ "ICONS": {
+  "Instalații sanitare": "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.5-.7-.7-2.5z\"/>",
+  "Electrice": "<path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/>",
+  "Construcții și renovări": "<path d=\"M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6\"/>",
+  "Zugrăveli și finisaje": "<rect x=\"3\" y=\"3\" width=\"14\" height=\"6\" rx=\"1.5\"/><path d=\"M17 6h3v6h-8v3\"/><rect x=\"10.5\" y=\"15\" width=\"3\" height=\"6\" rx=\"1\"/>",
+  "Tâmplărie și mobilă": "<path d=\"M5 11V5h14v6M3 11h18v5H3zM5 16v4M19 16v4\"/>",
+  "Lăcătușerie": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M11 12l9-9M16 7l3 3M14 9l2 2\"/>",
+  "Electrocasnice": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M4 7h16\"/><circle cx=\"12\" cy=\"14\" r=\"4\"/>",
+  "Centrale și climatizare": "<path d=\"M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z\"/>",
+  "Acoperișuri": "<path d=\"M2 12 12 4l10 8M5 15l7-5.5 7 5.5M5 15v6h14v-6\"/>",
+  "Curățenie": "<path d=\"M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6\"/>",
+  "Grădinărit": "<path d=\"M5 19C5 10 10 5 20 4c-1 10-6 15-15 15zM5 19l8-8\"/>",
+  "Mutări și transport": "<path d=\"M2 6h11v10H2zM13 9h5l3 3v4h-8\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/>",
+  "IT și electronice": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"11\" rx=\"1.5\"/><path d=\"M2 19h20\"/>",
+  "Altele": "<circle cx=\"5\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"19\" cy=\"12\" r=\"1.5\"/>"
+ },
+ "ORASE": [
+  "București",
+  "Alba Iulia",
+  "Alexandria",
+  "Arad",
+  "Bacău",
+  "Baia Mare",
+  "Bârlad",
+  "Bistrița",
+  "Botoșani",
+  "Brăila",
+  "Brașov",
+  "Buftea",
+  "Buzău",
+  "Călărași",
+  "Câmpina",
+  "Câmpulung",
+  "Caracal",
+  "Cluj-Napoca",
+  "Constanța",
+  "Craiova",
+  "Dej",
+  "Deva",
+  "Drobeta-Turnu Severin",
+  "Făgăraș",
+  "Fălticeni",
+  "Focșani",
+  "Galați",
+  "Giurgiu",
+  "Hunedoara",
+  "Iași",
+  "Lugoj",
+  "Mangalia",
+  "Medgidia",
+  "Mediaș",
+  "Miercurea Ciuc",
+  "Odorheiu Secuiesc",
+  "Onești",
+  "Oradea",
+  "Pașcani",
+  "Petroșani",
+  "Piatra Neamț",
+  "Pitești",
+  "Ploiești",
+  "Rădăuți",
+  "Râmnicu Vâlcea",
+  "Reșița",
+  "Roman",
+  "Satu Mare",
+  "Sfântu Gheorghe",
+  "Sibiu",
+  "Sighetu Marmației",
+  "Sighișoara",
+  "Slatina",
+  "Slobozia",
+  "Suceava",
+  "Târgoviște",
+  "Târgu Jiu",
+  "Târgu Mureș",
+  "Tecuci",
+  "Timișoara",
+  "Tulcea",
+  "Turda",
+  "Vaslui",
+  "Voluntari",
+  "Zalău"
+ ],
+ "ESTIMARI": {
+  "Instalații sanitare": [
+   [
+    "Înlocuire baterie sau robinet",
+    150,
+    300
+   ],
+   [
+    "Desfundare scurgere",
+    150,
+    350
+   ],
+   [
+    "Montaj vas WC",
+    250,
+    450
+   ]
+  ],
+  "Electrice": [
+   [
+    "Priză sau întrerupător nou (buc.)",
+    60,
+    120
+   ],
+   [
+    "Montaj corp de iluminat",
+    80,
+    150
+   ],
+   [
+    "Diagnoză: sare siguranța",
+    150,
+    300
+   ]
+  ],
+  "Construcții și renovări": [
+   [
+    "Renovare baie ~4 mp, manoperă",
+    6000,
+    11000
+   ],
+   [
+    "Pereți din rigips (mp)",
+    60,
+    110
+   ],
+   [
+    "Șapă (mp)",
+    35,
+    60
+   ]
+  ],
+  "Zugrăveli și finisaje": [
+   [
+    "Zugrăvit lavabil (mp)",
+    12,
+    25
+   ],
+   [
+    "Glet și șlefuit (mp)",
+    20,
+    35
+   ],
+   [
+    "Montaj tapet (mp)",
+    25,
+    45
+   ]
+  ],
+  "Tâmplărie și mobilă": [
+   [
+    "Reglaj ușă sau fereastră termopan",
+    100,
+    200
+   ],
+   [
+    "Montaj mobilă din kit (piesă)",
+    150,
+    400
+   ],
+   [
+    "Schimbat garnituri (ușă)",
+    120,
+    250
+   ]
+  ],
+  "Lăcătușerie": [
+   [
+    "Deblocare ușă",
+    150,
+    300
+   ],
+   [
+    "Schimbat yală",
+    120,
+    250
+   ],
+   [
+    "Montaj încuietoare suplimentară",
+    150,
+    300
+   ]
+  ],
+  "Electrocasnice": [
+   [
+    "Mașină de spălat: pompă evacuare",
+    200,
+    400
+   ],
+   [
+    "Frigider: diagnoză și încărcare freon",
+    250,
+    500
+   ],
+   [
+    "Montaj plită sau cuptor",
+    100,
+    200
+   ]
+  ],
+  "Centrale și climatizare": [
+   [
+    "Revizie centrală termică",
+    150,
+    300
+   ],
+   [
+    "Igienizare aer condiționat (buc.)",
+    150,
+    250
+   ],
+   [
+    "Montaj aer condiționat 12000 BTU",
+    600,
+    1000
+   ]
+  ],
+  "Acoperișuri": [
+   [
+    "Reparație infiltrație locală",
+    500,
+    2000
+   ],
+   [
+    "Curățat jgheaburi (ml)",
+    10,
+    25
+   ],
+   [
+    "Înlocuire țigle sparte (buc.)",
+    30,
+    80
+   ]
+  ],
+  "Curățenie": [
+   [
+    "Curățenie generală (mp)",
+    8,
+    15
+   ],
+   [
+    "Curățenie după constructor (mp)",
+    12,
+    20
+   ],
+   [
+    "Spălat geamuri (fereastră)",
+    30,
+    60
+   ]
+  ],
+  "Grădinărit": [
+   [
+    "Tuns gazon (mp)",
+    1,
+    2
+   ],
+   [
+    "Tuns gard viu (ml)",
+    10,
+    25
+   ],
+   [
+    "Toaletare pom",
+    100,
+    300
+   ]
+  ],
+  "Mutări și transport": [
+   [
+    "Transport local, 2 oameni + dubă",
+    300,
+    700
+   ],
+   [
+    "Mutare garsonieră în oraș",
+    600,
+    1200
+   ],
+   [
+    "Dus mobilier la ghenă / reciclare",
+    150,
+    350
+   ]
+  ],
+  "IT și electronice": [
+   [
+    "Reinstalare Windows",
+    100,
+    200
+   ],
+   [
+    "Curățare laptop și pastă termică",
+    120,
+    250
+   ],
+   [
+    "Configurare rețea Wi-Fi",
+    100,
+    200
+   ]
+  ],
+  "Altele": [
+   [
+    "Ora de lucru, meseriaș general",
+    60,
+    120
+   ]
+  ]
+ },
+ "REGULI": [
+  {
+   "cat": "Centrale și climatizare",
+   "kw": [
+    "gaz",
+    "miros de gaz"
+   ],
+   "diag": "Posibilă scurgere de gaz",
+   "cauze": [
+    "Racord slăbit la aragaz sau centrală",
+    "Garnitură uzată la contor",
+    "Furtun de gaz fisurat"
+   ],
+   "urg": "urgent",
+   "sig": "Închide robinetul de gaz, deschide geamurile, nu aprinde lumina și nu folosi telefonul în încăpere. Sună la 112 sau la distribuitorul de gaz.",
+   "meserias": "instalator autorizat ANRE pentru gaz",
+   "pi": 0,
+   "w": 5
+  },
+  {
+   "cat": "Instalații sanitare",
+   "kw": [
+    "inund",
+    "spart",
+    "curge mult",
+    "tasneste",
+    "izbucneste",
+    "teava sparta"
+   ],
+   "diag": "Țeavă sau racord spart",
+   "cauze": [
+    "Țeavă veche corodată",
+    "Racord flexibil fisurat",
+    "Robinet de trecere defect"
+   ],
+   "urg": "urgent",
+   "sig": "Oprește apa de la robinetul general și scoate din priză aparatele din zona udă.",
+   "meserias": "instalator",
+   "pi": 0,
+   "w": 4
+  },
+  {
+   "cat": "Instalații sanitare",
+   "kw": [
+    "picura",
+    "curge",
+    "robinet",
+    "baterie",
+    "sifon",
+    "teava",
+    "apa",
+    "scurge",
+    "chiuveta",
+    "dus",
+    "cada"
+   ],
+   "diag": "Scurgere la robinet, sifon sau racord",
+   "cauze": [
+    "Cartuș sau garnitură uzată la baterie",
+    "Sifon slăbit sau fisurat",
+    "Racord flexibil uzat"
+   ],
+   "urg": "saptamana",
+   "sig": "Pune un vas sub scurgere și închide robinetul de sub chiuvetă dacă există.",
+   "meserias": "instalator",
+   "pi": 0,
+   "w": 1
+  },
+  {
+   "cat": "Instalații sanitare",
+   "kw": [
+    "infundat",
+    "desfund",
+    "nu se scurge",
+    "scurge greu",
+    "canal",
+    "miros de canal"
+   ],
+   "diag": "Scurgere înfundată",
+   "cauze": [
+    "Depuneri de grăsime sau păr în sifon",
+    "Coloană de canalizare înfundată",
+    "Ventilație a canalizării blocată"
+   ],
+   "urg": "saptamana",
+   "sig": "Nu turna soda caustică peste apă stătătoare; poate stropi.",
+   "meserias": "instalator",
+   "pi": 1,
+   "w": 2
+  },
+  {
+   "cat": "Instalații sanitare",
+   "kw": [
+    "wc",
+    "vas",
+    "rezervor",
+    "bazin",
+    "toaleta"
+   ],
+   "diag": "Defect la rezervorul sau vasul WC",
+   "cauze": [
+    "Flotor sau mecanism de umplere defect",
+    "Garnitură de etanșare uzată",
+    "Vas fisurat"
+   ],
+   "urg": "saptamana",
+   "sig": "Închide robinetul de alimentare al rezervorului dacă apa curge continuu.",
+   "meserias": "instalator",
+   "pi": 2,
+   "w": 2
+  },
+  {
+   "cat": "Electrice",
+   "kw": [
+    "scantei",
+    "miros de ars",
+    "fum",
+    "ars",
+    "se topeste",
+    "electrocut"
+   ],
+   "diag": "Scurtcircuit sau supraîncălzire în instalație",
+   "cauze": [
+    "Contact slăbit într-o priză sau doză",
+    "Cablu subdimensionat",
+    "Aparat defect cu izolație deteriorată"
+   ],
+   "urg": "urgent",
+   "sig": "Oprește siguranța circuitului sau tabloul general și nu atinge priza sau aparatul.",
+   "meserias": "electrician autorizat ANRE",
+   "pi": 2,
+   "w": 5
+  },
+  {
+   "cat": "Electrice",
+   "kw": [
+    "siguranta",
+    "sare",
+    "priza",
+    "intrerupator",
+    "curent",
+    "tablou",
+    "nu merge lumina",
+    "sigurante",
+    "diferential"
+   ],
+   "diag": "Defect pe un circuit electric",
+   "cauze": [
+    "Aparat cu scurgere la masă care declanșează diferențialul",
+    "Circuit supraîncărcat",
+    "Priză sau întrerupător defect"
+   ],
+   "urg": "saptamana",
+   "sig": "Scoate din priză aparatele de pe circuitul afectat și reconectează-le pe rând ca să vezi care declanșează siguranța.",
+   "meserias": "electrician autorizat",
+   "pi": 2,
+   "w": 1
+  },
+  {
+   "cat": "Electrice",
+   "kw": [
+    "bec",
+    "lustra",
+    "lumina",
+    "spot",
+    "corp de iluminat",
+    "led"
+   ],
+   "diag": "Montaj sau defect la iluminat",
+   "cauze": [
+    "Bec sau sursă LED arsă",
+    "Dulie sau conexiune slăbită",
+    "Întrerupător defect"
+   ],
+   "urg": "normal",
+   "sig": "Oprește siguranța circuitului înainte să umbli la corpul de iluminat.",
+   "meserias": "electrician",
+   "pi": 1,
+   "w": 1
+  },
+  {
+   "cat": "Centrale și climatizare",
+   "kw": [
+    "centrala",
+    "calorifer",
+    "caldura",
+    "apa calda",
+    "nu incalzeste",
+    "boiler",
+    "frig",
+    "presiune"
+   ],
+   "diag": "Defect la centrala termică sau la circuitul de încălzire",
+   "cauze": [
+    "Presiune scăzută în instalație",
+    "Aer în calorifere",
+    "Senzor sau pompă de circulație defectă"
+   ],
+   "urg": "saptamana",
+   "sig": "Verifică presiunea pe manometrul centralei (normal 1–2 bar). Dacă simți miros de gaz, închide robinetul de gaz.",
+   "meserias": "tehnician autorizat ISCIR pentru centrale",
+   "pi": 0,
+   "w": 2
+  },
+  {
+   "cat": "Centrale și climatizare",
+   "kw": [
+    "aer conditionat",
+    "clima",
+    "ac ",
+    "aparat de aer",
+    "nu raceste",
+    "picura apa din aer"
+   ],
+   "diag": "Aparatul de aer condiționat are nevoie de igienizare sau verificare",
+   "cauze": [
+    "Filtre și schimbător murdare",
+    "Lipsă de freon",
+    "Furtun de condens înfundat"
+   ],
+   "urg": "normal",
+   "sig": "Oprește aparatul dacă picură apă pe pereți sau pe prize.",
+   "meserias": "tehnician frigotehnist",
+   "pi": 1,
+   "w": 2
+  },
+  {
+   "cat": "Lăcătușerie",
+   "kw": [
+    "blocat",
+    "nu pot intra",
+    "cheie",
+    "yala",
+    "incuietoare",
+    "butuc",
+    "am ramas afara",
+    "usa nu se deschide"
+   ],
+   "diag": "Încuietoare blocată sau yală defectă",
+   "cauze": [
+    "Cheie ruptă sau uzată",
+    "Butuc (yală) defect",
+    "Mecanism de închidere dereglat"
+   ],
+   "urg": "urgent",
+   "sig": "Nu forța cheia; poți rupe butucul și crește costul.",
+   "meserias": "lăcătuș",
+   "pi": 0,
+   "w": 2
+  },
+  {
+   "cat": "Tâmplărie și mobilă",
+   "kw": [
+    "termopan",
+    "fereastra",
+    "geam",
+    "balama",
+    "usa",
+    "trage curent",
+    "dulap",
+    "mobila",
+    "pat",
+    "montaj",
+    "bucatarie",
+    "sertar"
+   ],
+   "diag": "Reglaj sau montaj de tâmplărie ori mobilă",
+   "cauze": [
+    "Balamale dereglate",
+    "Garnituri uzate",
+    "Feronerie slăbită"
+   ],
+   "urg": "normal",
+   "sig": "",
+   "meserias": "tâmplar sau montator",
+   "pi": 0,
+   "w": 1
+  },
+  {
+   "cat": "Electrocasnice",
+   "kw": [
+    "masina de spalat",
+    "frigider",
+    "cuptor",
+    "plita",
+    "aragaz",
+    "congelator",
+    "uscator",
+    "masina de vase",
+    "nu evacueaza",
+    "nu centrifugheaza",
+    "nu raceste"
+   ],
+   "diag": "Defect la un aparat electrocasnic",
+   "cauze": [
+    "Pompă de evacuare sau filtru înfundat",
+    "Termostat sau senzor defect",
+    "Placă electronică defectă"
+   ],
+   "urg": "saptamana",
+   "sig": "Scoate aparatul din priză până vine tehnicianul.",
+   "meserias": "tehnician de electrocasnice",
+   "pi": 0,
+   "w": 2
+  },
+  {
+   "cat": "Zugrăveli și finisaje",
+   "kw": [
+    "zugrav",
+    "vopsi",
+    "perete",
+    "glet",
+    "tapet",
+    "lavabil",
+    "mucegai",
+    "igrasie",
+    "fisura"
+   ],
+   "diag": "Lucrare de finisaje sau tratare a pereților",
+   "cauze": [
+    "Umezeală și condens (pentru mucegai)",
+    "Tencuială degradată",
+    "Strat vechi de vopsea care se cojește"
+   ],
+   "urg": "normal",
+   "sig": "La mucegai, aerisește des și caută sursa de umezeală înainte de zugrăvit.",
+   "meserias": "zugrav",
+   "pi": 0,
+   "w": 1
+  },
+  {
+   "cat": "Acoperișuri",
+   "kw": [
+    "acoperis",
+    "tigla",
+    "jgheab",
+    "burlan",
+    "ploua in casa",
+    "infiltr",
+    "pod",
+    "tabla"
+   ],
+   "diag": "Infiltrație sau defect la acoperiș",
+   "cauze": [
+    "Țigle sparte sau deplasate",
+    "Jgheaburi înfundate",
+    "Hidroizolație degradată"
+   ],
+   "urg": "saptamana",
+   "sig": "Pune vase sub picurare și mută obiectele de valoare din zonă.",
+   "meserias": "dulgher sau tinichigiu",
+   "pi": 0,
+   "w": 2
+  },
+  {
+   "cat": "Construcții și renovări",
+   "kw": [
+    "renov",
+    "gresie",
+    "faianta",
+    "rigips",
+    "sapa",
+    "baie complet",
+    "amenajare",
+    "demolare",
+    "zidarie"
+   ],
+   "diag": "Lucrare de renovare",
+   "cauze": [
+    "Necesită deviz la fața locului"
+   ],
+   "urg": "normal",
+   "sig": "",
+   "meserias": "echipă de renovări",
+   "pi": 0,
+   "w": 1
+  },
+  {
+   "cat": "Curățenie",
+   "kw": [
+    "curatenie",
+    "curat",
+    "geamuri",
+    "dupa constructor",
+    "spalat",
+    "covor",
+    "canapea"
+   ],
+   "diag": "Serviciu de curățenie",
+   "cauze": [],
+   "urg": "normal",
+   "sig": "",
+   "meserias": "firmă sau persoană de curățenie",
+   "pi": 0,
+   "w": 1
+  },
+  {
+   "cat": "Grădinărit",
+   "kw": [
+    "gazon",
+    "iarba",
+    "gradina",
+    "pom",
+    "gard viu",
+    "tuns",
+    "defrisare",
+    "irigat"
+   ],
+   "diag": "Lucrare de grădinărit",
+   "cauze": [],
+   "urg": "normal",
+   "sig": "",
+   "meserias": "grădinar",
+   "pi": 0,
+   "w": 1
+  },
+  {
+   "cat": "Mutări și transport",
+   "kw": [
+    "mutare",
+    "mut",
+    "transport",
+    "duba",
+    "carat",
+    "mobilier de dus"
+   ],
+   "diag": "Mutare sau transport",
+   "cauze": [],
+   "urg": "normal",
+   "sig": "",
+   "meserias": "echipă de mutări",
+   "pi": 0,
+   "w": 1
+  },
+  {
+   "cat": "IT și electronice",
+   "kw": [
+    "laptop",
+    "calculator",
+    "pc",
+    "wifi",
+    "internet",
+    "router",
+    "imprimanta",
+    "windows",
+    "virus",
+    "televizor"
+   ],
+   "diag": "Problemă de IT sau electronice",
+   "cauze": [
+    "Configurare greșită",
+    "Software corupt",
+    "Componentă defectă"
+   ],
+   "urg": "normal",
+   "sig": "Fă o copie a datelor importante înainte de reparație.",
+   "meserias": "tehnician IT",
+   "pi": 0,
+   "w": 1
+  }
+ ]
+}

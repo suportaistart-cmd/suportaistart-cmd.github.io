@@ -712,6 +712,87 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .qrbox[hidden]{display:none}
 .qrimg{display:block;width:180px;height:180px;background:#fff;border-radius:12px;padding:6px;border:1px solid var(--line)}
 .qrimg svg{width:100%;height:100%;display:block}
+
+/* harta anunțurilor */
+.mapcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:0 0 16px;overflow:hidden}
+.mapcard summary{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;list-style:none;min-height:48px}
+.mapcard summary::-webkit-details-marker{display:none}
+.mapcard .mt{display:grid;gap:2px;min-width:0}.mapcard .mt b{font-size:17px}.mapcard .mt small{color:var(--muted);font-size:13.5px}
+.mapcard .mtog{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;background:var(--sunk);display:grid;place-items:center}
+.mapcard .mtog::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.mapcard[open] .mtog::after{transform:translateY(2px) rotate(-135deg)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:14px;padding:0 16px 16px;align-items:start}
+.mapcard .map{border:0;padding:0;background:none;border-radius:0}
+.map .city{cursor:pointer;outline:none}.map .city:hover .pt,.map .city:focus-visible .pt{stroke:var(--signal);stroke-width:3;opacity:1}
+.map .lab{paint-order:stroke;stroke:var(--brand-soft);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.mlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}.mlegend span{display:inline-flex;align-items:center;gap:6px}
+.lg{display:inline-block;width:12px;height:12px;border-radius:50%}.lg.n{background:var(--brand)}.lg.z{background:var(--muted);opacity:.75;width:7px;height:7px}.lg.u{border:2.5px solid var(--bad);width:9px;height:9px}
+.citylist{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;max-height:470px;overflow:auto;padding:2px}
+.cbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 6px 4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.cbtn .n{min-width:24px;padding:1px 7px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font:700 12px var(--f-mono);text-align:center}
+.cbtn.z{font-weight:500;color:var(--muted)}.cbtn.z .n{background:var(--sunk);color:var(--muted)}
+.cbtn[aria-pressed=true]{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}.cbtn[aria-pressed=true] .n{background:var(--surface);color:var(--ink)}
+.cbtn:hover{border-color:var(--brand)}
+@media (max-width:760px){.mapgrid{grid-template-columns:minmax(0,1fr);padding:0 12px 12px}.mapcard .map{display:none}
+ .citylist{flex-wrap:nowrap;overflow-x:auto;max-height:none;padding-bottom:6px;scroll-snap-type:x proximity}.cbtn{flex:none;scroll-snap-align:start}
+ .hide-m{display:none} .mapcard .mt b{font-size:16px}.mapcard summary{padding:10px 12px}}
+
+/* prima pagină încape pe ecran */
+@media (min-width:761px){
+ .hero2{padding-top:clamp(22px,3.2vh,44px)}
+ .hero2 h1{font-size:clamp(40px,min(6vw,8vh),80px)}
+ .hcopy{gap:clamp(12px,2vh,22px)}
+ .hero2 .door{min-height:0}
+ .install{left:auto;right:20px;bottom:20px;max-width:380px;padding:8px 10px;gap:10px}
+ .install img{width:32px;height:32px}.install .l b{font-size:14px}.install .l .meta{font-size:12px;line-height:1.35}
+}
+.hs b{white-space:nowrap}
+/* imagine pe fiecare anunț */
+.job .ic.jart,.job .ic.jph{width:132px;height:104px;border-radius:12px;overflow:hidden;position:relative;background:none}
+.job .ic.jph img{width:100%;height:100%;object-fit:cover;display:block}
+.job .ic.jart{background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.35) 0 18%,transparent 19%),radial-gradient(circle at 12% 92%,rgba(255,255,255,.18) 0 26%,transparent 27%),linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center}
+.job .ic.jart svg{width:50px;height:50px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.job{grid-template-columns:132px minmax(0,1fr) auto}
+@media (max-width:560px){.job{grid-template-columns:72px minmax(0,1fr)}.job .ic.jart,.job .ic.jph{width:72px;height:72px;border-radius:10px;grid-row:1/span 2}.job .ic.jart svg{width:34px;height:34px}}
+/* lângă mine + total */
+.nearbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:10px 14px;border:1px dashed var(--line);border-radius:14px;background:var(--surface)}
+.nearbar .meta{font-size:13px}.nearbar.on{border-style:solid;border-color:var(--brand)}
+.nearbar input[type=range]{padding:0;border:0;background:none;box-shadow:none;flex:1 1 160px;min-width:0;accent-color:var(--brand);height:32px}
+.nearbar output{font-family:var(--f-mono);font-weight:700}
+.nearbar small{flex-basis:100%}
+.listhead .cnt{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font:700 13px var(--f-mono);vertical-align:middle}
+
+/* meniu complet */
+nav.main a{display:inline-flex;align-items:center;gap:6px}
+nav.main a svg,.main2 a svg,.mnav a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav.main a.reg{color:var(--ink);border:1px solid var(--line)}
+.main2{border-top:1px solid var(--line)}
+.main2 .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-block:4px}
+.main2 a{display:inline-flex;align-items:center;gap:6px;padding:8px 9px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+.main2 .wrap{justify-content:space-between}@media (max-width:1320px){.main2 a svg{display:none}.main2 .wrap{justify-content:flex-start}}
+.main2 a:hover,.main2 a[aria-current="page"]{background:var(--brand-soft);color:var(--brand)}
+.main2 a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--brand)}
+.burger{display:none;order:4}
+@media (max-width:860px){.main2{display:none}.burger{display:grid}nav.main a.acc,nav.main a.reg{display:none}}
+@media (min-width:861px){nav.main a:not(.cta){display:inline-flex}}
+.mnav{position:fixed;inset:0;z-index:80;background:rgba(6,21,15,.55);display:flex;justify-content:flex-end}
+.mnav[hidden]{display:none}
+.mnav-in{width:min(340px,88vw);height:100%;overflow:auto;background:var(--surface);padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));display:grid;align-content:start;gap:6px;box-shadow:-12px 0 40px rgba(0,0,0,.25)}
+.mnav .mh{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 8px}.mnav .mh b{font-size:18px}
+.mnav nav{display:grid;gap:2px}
+.mnav a{display:flex;align-items:center;gap:14px;min-height:50px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:16.5px}
+.mnav a svg{width:22px;height:22px;color:var(--brand)}
+.mnav a[aria-current="page"],.mnav a:hover{background:var(--brand-soft)}
+.mnav a.mcta{margin-top:8px;justify-content:center;background:var(--signal);color:var(--signal-ink)}
+/* ecrane noi */
+.sect{margin-top:18px}
+.gsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin:4px 0 18px}
+.gsteps div{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.gsteps b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--brand-ink);font-family:var(--f-mono)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;margin-bottom:16px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.pcard .ph{display:flex;align-items:center;gap:10px}.pcard .ph b{font-size:16.5px}
+.pcard .estim{margin:0}.pcard .btn{justify-self:start}
 </style>
 </head>
 <body>
@@ -723,15 +804,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       Meșteri la Ușă
     </a>
     <div class="hdtools"><button type="button" class="ibtn" data-theme-toggle aria-label="Schimbă tema (luminos / întunecat)" title="Mod întunecat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><button type="button" class="ibtn" data-bigtext aria-pressed="false" title="Text mare">A+<span class="sr"> text mare</span></button><a class="ibtn lang" href="#" data-translate title="Translate to English" lang="en">EN<span class="sr"> translate to English</span></a></div>
-    <nav class="main" aria-label="Secțiuni">
-      <a href="#anunturi" data-nav="anunturi">Anunțuri<span class="badge" data-jobbadge hidden></span></a>
-      <a href="#meseriasi" data-nav="meseriasi">Meseriași</a>
-      <a href="#cum-functioneaza" data-nav="cum-functioneaza">Cum funcționează</a>
-      <a href="#contul-meu" data-nav="contul-meu">Contul meu<span class="badge" data-badge hidden></span></a>
+    <nav class="main" aria-label="Cont">
+      <a href="#contul-meu" data-nav="contul-meu" class="acc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2 3.1-3 5.5-3s4.3 1 5.5 3"/></svg><span>Intră în cont</span><span class="badge" data-badge hidden></span></a>
+      <a href="#devino-meserias" class="reg">Înregistrare</a>
       <a href="#chat" data-nav="chat" class="cta">+ Postează o problemă</a>
     </nav>
+    <button type="button" class="ibtn burger" data-menu aria-expanded="false" aria-controls="mnav" aria-label="Meniu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+  <nav class="main2" aria-label="Secțiuni"><div class="wrap"><a href="#acasa" data-nav="acasa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Acasă</span></a><a href="#anunturi" data-nav="anunturi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Anunțuri</span><span class="badge" data-jobbadge hidden></span></a><a href="#meseriasi" data-nav="meseriasi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Meseriași</span></a><a href="#urgent" data-nav="urgent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Urgent acum</span></a><a href="#grup" data-nav="grup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.8-3 3-5 6-5s5.2 2 6 5M14 15.3c.6-.2 1.3-.3 2-.3 3 0 5.2 2 6 5"/></svg><span>Lucrări de grup</span></a><a href="#preturi" data-nav="preturi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Prețuri orientative</span></a><a href="#cum-functioneaza" data-nav="cum-functioneaza"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span>Cum funcționează</span></a><a href="#devino-meserias" data-nav="devino-meserias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>Ești meseriaș?</span></a><a href="legal/contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/></svg><span>Contact</span></a></div></nav>
 </header>
+<div class="mnav" id="mnav" hidden><div class="mnav-in" role="dialog" aria-modal="true" aria-label="Meniu"><div class="mh"><b>Meniu</b><button type="button" class="ibtn" data-menu-close aria-label="Închide meniul">✕</button></div><nav aria-label="Toate secțiunile"><a href="#acasa" data-nav="acasa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Acasă</span></a><a href="#anunturi" data-nav="anunturi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Anunțuri</span><span class="badge" data-jobbadge hidden></span></a><a href="#meseriasi" data-nav="meseriasi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Meseriași</span></a><a href="#urgent" data-nav="urgent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Urgent acum</span></a><a href="#grup" data-nav="grup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.8-3 3-5 6-5s5.2 2 6 5M14 15.3c.6-.2 1.3-.3 2-.3 3 0 5.2 2 6 5"/></svg><span>Lucrări de grup</span></a><a href="#preturi" data-nav="preturi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Prețuri orientative</span></a><a href="#cum-functioneaza" data-nav="cum-functioneaza"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span>Cum funcționează</span></a><a href="#devino-meserias" data-nav="devino-meserias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>Ești meseriaș?</span></a><a href="legal/contact.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 4z"/></svg><span>Contact</span></a><a href="#contul-meu" data-nav="contul-meu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2 3.1-3 5.5-3s4.3 1 5.5 3"/></svg><span>Intră în cont</span></a><a href="#chat" data-nav="chat" class="mcta"><span>+ Postează o problemă</span></a></nav></div></div>
 
 
 <main class="wrap" id="app" tabindex="-1"></main>
@@ -777,7 +859,7 @@ const ICONS = {
   "Altele":'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
 };
 const CATEGORII = Object.keys(ICONS);
-const ORASE = ["București","Cluj-Napoca","Timișoara","Iași","Constanța","Craiova","Brașov","Galați","Ploiești","Oradea","Sibiu","Arad","Bacău","Pitești","Suceava","Târgu Mureș","Baia Mare","Buzău"];
+const ORASE = ["București","Alba Iulia","Alexandria","Arad","Bacău","Baia Mare","Bârlad","Bistrița","Botoșani","Brăila","Brașov","Buftea","Buzău","Călărași","Câmpina","Câmpulung","Caracal","Cluj-Napoca","Constanța","Craiova","Dej","Deva","Drobeta-Turnu Severin","Făgăraș","Fălticeni","Focșani","Galați","Giurgiu","Hunedoara","Iași","Lugoj","Mangalia","Medgidia","Mediaș","Miercurea Ciuc","Odorheiu Secuiesc","Onești","Oradea","Pașcani","Petroșani","Piatra Neamț","Pitești","Ploiești","Rădăuți","Râmnicu Vâlcea","Reșița","Roman","Satu Mare","Sfântu Gheorghe","Sibiu","Sighetu Marmației","Sighișoara","Slatina","Slobozia","Suceava","Târgoviște","Târgu Jiu","Târgu Mureș","Tecuci","Timișoara","Tulcea","Turda","Vaslui","Voluntari","Zalău"];
 const URGENTE = {normal:"Fără grabă", saptamana:"În această săptămână", urgent:"Urgent (24h)"};
 const ESTIMARI = {
   "Instalații sanitare":[["Înlocuire baterie sau robinet",150,300],["Desfundare scurgere",150,350],["Montaj vas WC",250,450]],
@@ -887,7 +969,7 @@ function diagnosticLocal(text){
 const GARANTII = [[0,"Fără garanție"],[30,"30 de zile"],[90,"90 de zile"],[180,"6 luni"],[365,"1 an"]];
 const garLabel = z => (GARANTII.find(g=>g[0]===Number(z))||[0,""])[1];
 const COLS = ["anunturi","meseriasi","oferte","recenzii","mesaje","reclame"];
-const VIEWS = ["acasa","anunturi","meseriasi","chat","posteaza","devino-meserias","contul-meu","cum-functioneaza","promovare"];
+const VIEWS = ["acasa","anunturi","meseriasi","urgent","grup","preturi","chat","posteaza","devino-meserias","contul-meu","cum-functioneaza","promovare"];
 const PAGE = 12, H = 3600e3;
 
 /* ---------- utilitare ---------- */
@@ -1121,7 +1203,7 @@ async function boot(){
 
 /* ---------- stare UI și rute ---------- */
 const ui = ls.get("mla-ui") || {};
-const F = {q:"", cat:ui.cat||"", oras:ui.oras||"", status:ui.status||"deschis", sort:"rec", urg:false, mine:!!ui.mine, shown:PAGE};
+const F = {q:"", cat:ui.cat||"", oras:ui.oras||"", status:ui.status||"deschis", sort:"rec", geo:ls.get("mla-geo")||null, raza:+(ls.get("mla-raza")||50), urg:false, mine:!!ui.mine, shown:PAGE};
 let pref = ui.pref || null; // meseria și orașul alese de un meseriaș fără profil
 document.addEventListener("change", e => { const t = e.target; if(t && /^(p-nume|m-nume|r-nume)$/.test(t.id) && t.value.trim()){ myName = t.value.trim(); ls.set("mla-name", myName); } });
 const saveUi = () => ls.set("mla-ui", {cat:F.cat, oras:F.oras, status:F.status, mine:F.mine, pref});
@@ -1287,23 +1369,48 @@ function nivel(mid){
 }
 const lvlChip = mid => { const n = nivel(mid); return `<span class="lvl" title="${n.p} puncte">${"▲".repeat(n.idx+1)} ${esc(n.name)}</span>`; };
 
-const GEO = {"București":[26.10,44.43],"Cluj-Napoca":[23.59,46.77],"Timișoara":[21.23,45.75],"Iași":[27.60,47.16],"Constanța":[28.63,44.17],"Craiova":[23.80,44.32],"Brașov":[25.60,45.65],"Galați":[28.05,45.43],"Ploiești":[26.02,44.94],"Oradea":[21.92,47.05],"Sibiu":[24.15,45.80],"Arad":[21.31,46.18],"Bacău":[26.91,46.57],"Pitești":[24.87,44.86],"Suceava":[26.25,47.65],"Târgu Mureș":[24.56,46.54],"Baia Mare":[23.58,47.66],"Buzău":[26.82,45.15]};
-const RO = [[22.1,47.95],[22.9,48.05],[24.0,47.95],[24.9,47.73],[26.3,48.22],[27.2,48.05],[28.1,47.0],[28.25,46.4],[28.15,45.55],[29.65,45.3],[29.7,44.85],[28.6,43.75],[27.7,43.95],[26.1,43.98],[25.0,43.7],[23.3,43.85],[22.6,44.2],[22.45,44.7],[21.4,44.8],[21.5,45.2],[20.3,45.95],[20.7,46.2],[21.2,46.6],[21.6,47.0],[22.1,47.95]];
-const PX = ([lon,lat]) => [Math.round((lon-20)*56+14), Math.round((48.4-lat)*80+10)];
+const GEO = {"București":[26.1,44.43],"Alba Iulia":[23.58,46.07],"Alexandria":[25.33,43.97],"Arad":[21.31,46.18],"Bacău":[26.91,46.57],"Baia Mare":[23.58,47.66],"Bistrița":[24.5,47.13],"Botoșani":[26.67,47.75],"Brașov":[25.6,45.65],"Brăila":[27.96,45.27],"Buftea":[25.95,44.56],"Buzău":[26.82,45.15],"Călărași":[27.33,44.2],"Cluj-Napoca":[23.59,46.77],"Constanța":[28.63,44.17],"Craiova":[23.8,44.32],"Deva":[22.9,45.88],"Drobeta-Turnu Severin":[22.66,44.63],"Focșani":[27.18,45.7],"Galați":[28.05,45.43],"Giurgiu":[25.97,43.9],"Iași":[27.6,47.16],"Miercurea Ciuc":[25.8,46.36],"Oradea":[21.92,47.05],"Piatra Neamț":[26.37,46.93],"Pitești":[24.87,44.86],"Ploiești":[26.02,44.94],"Râmnicu Vâlcea":[24.37,45.1],"Reșița":[21.89,45.3],"Satu Mare":[22.88,47.79],"Sfântu Gheorghe":[25.79,45.86],"Sibiu":[24.15,45.8],"Slatina":[24.37,44.43],"Slobozia":[27.37,44.56],"Suceava":[26.25,47.65],"Târgoviște":[25.46,44.93],"Târgu Jiu":[23.27,45.04],"Târgu Mureș":[24.56,46.54],"Timișoara":[21.23,45.75],"Tulcea":[28.79,45.18],"Vaslui":[27.73,46.64],"Zalău":[23.06,47.19],"Roman":[26.93,46.92],"Bârlad":[27.67,46.23],"Pașcani":[26.72,47.25],"Onești":[26.77,46.25],"Tecuci":[27.43,45.85],"Fălticeni":[26.3,47.46],"Rădăuți":[25.92,47.84],"Mangalia":[28.58,43.82],"Medgidia":[28.27,44.25],"Voluntari":[26.18,44.49],"Câmpina":[25.74,45.13],"Câmpulung":[25.05,45.27],"Caracal":[24.35,44.11],"Mediaș":[24.35,46.16],"Sighișoara":[24.79,46.22],"Făgăraș":[24.97,45.84],"Odorheiu Secuiesc":[25.3,46.3],"Turda":[23.78,46.57],"Dej":[23.88,47.14],"Hunedoara":[22.9,45.75],"Petroșani":[23.37,45.42],"Lugoj":[21.9,45.69],"Sighetu Marmației":[23.89,47.93]};
+const MARI = new Set(["București","Cluj-Napoca","Timișoara","Iași","Constanța","Craiova","Brașov","Galați","Ploiești","Oradea","Brăila","Arad","Pitești","Sibiu","Bacău","Târgu Mureș","Baia Mare","Buzău","Botoșani","Satu Mare","Râmnicu Vâlcea","Suceava","Piatra Neamț","Drobeta-Turnu Severin","Focșani","Tulcea","Vaslui","Târgu Jiu","Deva","Bistrița","Alba Iulia","Reșița","Zalău","Slatina","Călărași","Giurgiu","Alexandria","Slobozia","Târgoviște","Miercurea Ciuc","Sfântu Gheorghe","Roman","Bârlad"]);
+const RO_PATH = "M189 51L191 50L192 46L197 48L201 46L205 37L211 39L219 47L226 49L232 46L246 47L250 52L260 50L274 55L285 51L293 51L299 54L302 61L310 65L316 72L327 69L338 55L369 52L396 47L402 38L404 27L428 21L436 23L442 30L443 28L447 31L445 33L450 35L450 39L454 43L453 46L458 48L457 53L463 62L461 63L465 68L465 74L474 84L477 92L483 95L483 102L487 109L493 111L500 126L506 132L512 133L514 137L518 151L525 167L524 181L525 188L521 200L517 205L519 210L515 225L520 259L514 263L519 266L523 276L528 278L531 287L554 296L560 294L558 292L559 287L568 291L571 287L593 276L608 281L613 285L614 295L612 297L616 302L614 306L611 330L608 332L582 336L573 344L571 339L579 336L582 332L579 327L579 331L576 330L575 323L579 318L571 315L564 323L565 327L570 332L568 333L569 337L561 341L559 346L560 348L564 347L567 344L566 342L572 344L571 347L569 349L571 344L567 345L558 352L560 349L557 350L559 353L556 355L558 356L557 364L559 361L567 352L563 362L550 378L552 391L549 392L552 406L546 429L524 428L509 420L504 407L492 411L487 404L471 405L465 400L463 395L449 390L440 392L432 396L404 401L394 405L381 418L371 430L347 438L338 433L320 429L304 429L289 424L282 428L269 428L243 420L234 421L227 417L217 416L205 420L190 421L187 415L190 407L198 403L199 398L191 395L177 386L177 379L169 375L164 364L164 361L168 360L170 355L178 357L182 354L178 349L171 348L164 341L161 340L153 345L146 360L142 361L137 355L134 347L125 343L119 345L113 344L108 336L96 335L93 331L94 329L105 326L104 322L97 320L94 316L98 313L102 303L97 298L86 296L80 289L77 290L70 286L57 273L59 268L56 262L58 248L57 247L54 250L52 249L45 236L31 228L24 216L27 213L37 213L38 211L46 215L50 214L56 209L55 205L59 202L71 204L74 205L81 201L83 192L89 189L87 183L90 172L96 170L103 163L101 159L103 154L108 150L108 144L112 141L114 137L111 134L119 127L125 109L134 101L135 90L144 83L147 76L151 71L159 70L163 65L169 68L174 67L181 62L182 57Z";
+const PX = ([lon,lat]) => [Math.round((lon-20.05)*62.63+12), Math.round((48.38-lat)*90+12)];
 function mapView(kind){
   const cnt = c => kind === "pro" ? S.meseriasi.filter(m=>(m.orase||[]).includes(c)).length : S.anunturi.filter(a=>a.oras===c && isOpen(a)).length;
   const urg = c => S.anunturi.filter(a=>a.oras===c && a.urgenta==="urgent" && isOpen(a)).length;
-  const outline = RO.map(PX).map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join("")+"Z";
-  return `<figure class="map" style="margin:0"><figcaption class="section-h">${kind==="pro"?"Meseriași pe orașe":"Anunțuri deschise pe orașe"} · apasă pe un oraș</figcaption>
-    <svg viewBox="0 0 590 410" role="group" aria-label="Hartă schematică a României cu ${kind==="pro"?"meseriașii":"anunțurile"} pe orașe">
-      <path d="${outline}" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.5" stroke-linejoin="round" opacity=".9"/>
-      ${ORASE.map(c=>{ const [x,y] = PX(GEO[c]), n = cnt(c), u = kind==="pro"?0:urg(c), r = n ? 7 + Math.min(14, n*3) : 4, on = F.oras===c;
-        return `<g class="city" tabindex="0" role="button" data-city="${esc(c)}" aria-label="${n?n+" ":""}${esc(c)} (${kind==="pro"?"meseriași":"anunțuri deschise"})" aria-pressed="${on}">
-          ${u?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="var(--bad)" stroke-width="2" opacity=".7"/>`:""}
-          <circle cx="${x}" cy="${y}" r="${r}" fill="${on?"var(--signal)":n?"var(--brand)":"var(--line)"}" stroke="var(--surface)" stroke-width="2"/>
-          ${n?`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${on?"var(--signal-ink)":"var(--brand-ink)"}" font-family="var(--f-mono)">${n}</text>`:""}
-          <text x="${x}" y="${y-r-5}" text-anchor="middle" font-size="12" font-weight="${n||on?600:400}" fill="${n||on?"var(--ink)":"var(--muted)"}">${esc(c)}</text></g>`; }).join("")}
-    </svg>${kind==="pro"?"":`<span class="hint">Cercul roșu marchează orașele cu urgențe deschise.</span>`}</figure>`;
+  const what = kind==="pro" ? ["meseriaș","meseriași"] : ["anunț deschis","anunțuri deschise"];
+  const C = ORASE.map(c => { const [x,y] = PX(GEO[c]), n = cnt(c), on = F.oras===c; return {c, x, y, n, on, u: kind==="pro"?0:urg(c), r: n ? 8 + Math.min(9, n*1.5) : on ? 7 : 3.5}; });
+  /* etichete: întâi orașul ales și cele cu anunțuri, apoi orașele mari; o etichetă care s-ar suprapune nu se desenează (numele apare la trecerea cu mouse-ul și în lista din dreapta) */
+  const FS = 14, boxes = C.map(k => [k.x-k.r-1, k.y-k.r-1, k.x+k.r+1, k.y+k.r+1]);
+  const hit = b => b[0] < 2 || b[2] > 600 || b[1] < 2 || b[3] > 450 || boxes.some(o => b[0]<o[2] && b[2]>o[0] && b[1]<o[3] && b[3]>o[1]);
+  const pri = k => (k.on?1000:0) + (k.n?100+k.n:0) + (MARI.has(k.c)?10:0);
+  [...C].filter(k => k.n || k.on || MARI.has(k.c)).sort((a,b) => pri(b)-pri(a)).forEach(k => {
+    const w = k.c.length * FS * (k.n||k.on ? .6 : .56), h = FS, g = k.r + 3;
+    const opts = [["start", k.x+g, k.y+FS*.35, [k.x+g, k.y-h/2, k.x+g+w, k.y+h/2]], ["end", k.x-g, k.y+FS*.35, [k.x-g-w, k.y-h/2, k.x-g, k.y+h/2]],
+      ["middle", k.x, k.y-g-3, [k.x-w/2, k.y-g-h-1, k.x+w/2, k.y-g]], ["middle", k.x, k.y+g+FS*.8, [k.x-w/2, k.y+g, k.x+w/2, k.y+g+h+1]]];
+    const o = opts.find(o => !hit(o[3]));
+    if(o){ boxes.push(o[3]); k.lab = o; }
+  });
+  const lbl = k => `${esc(k.c)}: ${k.n} ${k.n===1?what[0]:what[1]}`;
+  const dot = k => `<g class="city" tabindex="0" role="button" data-city="${esc(k.c)}" aria-label="${lbl(k)}" aria-pressed="${k.on}"><title>${lbl(k)}</title>
+      <circle cx="${k.x}" cy="${k.y}" r="${Math.max(k.r, 10)}" fill="transparent"/>
+      ${k.u?`<circle cx="${k.x}" cy="${k.y}" r="${k.r+5}" fill="none" stroke="var(--bad)" stroke-width="2.5"/>`:""}
+      <circle class="pt" cx="${k.x}" cy="${k.y}" r="${k.r}" fill="${k.on?"var(--signal)":k.n?"var(--brand)":"var(--muted)"}" stroke="var(--surface)" stroke-width="${k.n||k.on?2:1}"${k.n||k.on?"":` opacity=".75"`}/>
+      ${k.n?`<text x="${k.x}" y="${k.y+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${k.on?"var(--signal-ink)":"var(--brand-ink)"}" font-family="var(--f-mono)">${k.n}</text>`:""}
+      ${k.lab?`<text class="lab" x="${k.lab[1]}" y="${k.lab[2]}" text-anchor="${k.lab[0]}" font-size="${FS}" font-weight="${k.n||k.on?700:500}" fill="${k.n||k.on?"var(--ink)":"var(--muted)"}">${esc(k.c)}</text>`:""}</g>`;
+  const list = [...C].sort((a,b) => b.n-a.n || (MARI.has(b.c)-MARI.has(a.c)) || a.c.localeCompare(b.c,"ro"));
+  const tot = C.reduce((t,k)=>t+k.n, 0), withN = C.filter(k=>k.n).length;
+  const title = kind==="pro" ? "Harta meseriașilor din România" : "Harta anunțurilor din România";
+  return `<details class="mapcard"${ls.get("mla-map-closed") ? "" : " open"}><summary><span class="mt"><b>${title}</b><small>${tot} ${tot===1?what[0]:what[1]} în ${withN} ${withN===1?"oraș":"orașe"}<span class="hide-m"> · apasă pe un oraș ca să vezi doar anunțurile de acolo</span></small></span><span class="mtog" aria-hidden="true"></span></summary>
+    <div class="mapgrid"><figure class="map">
+    <svg viewBox="0 0 630 452" role="group" aria-label="${title}, ${ORASE.length} orașe">
+      <path d="${RO_PATH}" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.6" stroke-linejoin="round"/>
+      <text x="614" y="372" font-size="12" font-style="italic" fill="var(--muted)" transform="rotate(-90 614 372)" text-anchor="middle">Marea Neagră</text>
+      ${C.filter(k=>!k.n&&!k.on).map(dot).join("")}${C.filter(k=>k.n||k.on).map(dot).join("")}
+    </svg>
+    <figcaption class="mlegend"><span><i class="lg n"></i>are ${what[1]} (numărul din cerc)</span><span><i class="lg z"></i>încă fără ${what[1]}</span>${kind==="pro"?"":`<span><i class="lg u"></i>urgență deschisă</span>`}</figcaption></figure>
+    <div class="citylist" role="group" aria-label="Orașe">
+      <button type="button" class="city cbtn" data-city="" aria-pressed="${!F.oras}">Toată țara <span class="n">${tot}</span></button>
+      ${list.map(k=>`<button type="button" class="city cbtn${k.n?"":" z"}" data-city="${esc(k.c)}" aria-pressed="${k.on}">${esc(k.c)} <span class="n">${k.n}</span></button>`).join("")}
+    </div></div></details>`;
 }
 
 function estimBox(cat, compact){
@@ -1363,6 +1470,9 @@ function render(){
   else if(v === "promovare"){ if(!$("#f-ad")) app.innerHTML = promoView(); }
   else if(v === "chat") app.innerHTML = chatView();
   else if(v === "acasa") app.innerHTML = homeView();
+  else if(v === "urgent") app.innerHTML = urgentView();
+  else if(v === "grup") app.innerHTML = grupView();
+  else if(v === "preturi") app.innerHTML = preturiView();
   else app.innerHTML = jobsView();
   if(keepId){ const el = document.getElementById(keepId); if(el && el !== document.activeElement){ el.focus(); try{ if(caret!=null) el.setSelectionRange(caret,caret); }catch{} } }
   if(v !== "acasa" && !app.querySelector(".backhome")) app.insertAdjacentHTML("afterbegin", `<nav class="backhome" aria-label="Înapoi"><a href="#acasa" data-home><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Acasă</a></nav>`);
@@ -1384,7 +1494,6 @@ function filterBar(isJobs){
         <button type="button" class="cat" data-cat="" aria-pressed="${F.cat===""}">Toate <span class="n">${src.length}</span></button>
         ${CATEGORII.map(c=>`<button type="button" class="cat" data-cat="${esc(c)}" aria-pressed="${F.cat===c}">${catTile(c, 22)}${esc(c)} <span class="n">${counts[c]||0}</span></button>`).join("")}
       </div></div>
-    ${isJobs ? `<div class="mapside">${mapView("jobs")}</div>` : ""}
   </aside>`;
 }
 
@@ -1566,6 +1675,13 @@ document.addEventListener("click", e => { const t = e.target.closest && e.target
 document.addEventListener("input", e => { if(e.target.matches && e.target.matches("[data-cmp]")) e.target.parentElement.style.setProperty("--p", e.target.value + "%"); });
 document.addEventListener("keydown", e => { if(e.key === "Escape" && document.querySelector(".reels")) closeReels(); });
 
+function respMedian(){
+  const d = S.anunturi.map(a => { const t = S.oferte.filter(o=>o.anuntId===a.id).map(T).filter(Boolean).sort((x,y)=>x-y)[0]; return t && T(a) ? (t - T(a))/6e4 : null; })
+    .filter(x => x != null && x > 0).sort((a,b)=>a-b);
+  if(!d.length) return "rapid";
+  const m = d[Math.floor(d.length/2)];
+  return m < 60 ? Math.max(1, Math.round(m)) + " min" : m < 1440 ? Math.round(m/60) + " h" : Math.round(m/1440) + " zile";
+}
 function homeView(){
   const open = S.anunturi.filter(a=>isOpen(a)).length, done = S.oferte.filter(o=>o.status==="acceptata").length;
   const anim = heroOnce && mode !== "loading"; if(anim) heroOnce = false;
@@ -1580,7 +1696,7 @@ function homeView(){
        <a class="door" href="#anunturi"><span class="dic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span><b>Anunțuri</b><small>${plural(open,"lucrare caută meseriaș","lucrări caută meseriaș")}</small><span class="go" aria-hidden="true">→</span></a>
        <a class="door alt" href="#meseriasi"><span class="dic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><b>Meseriași</b><small>${plural(S.meseriasi.length,"meseriaș verificat","meseriași verificați")}${urg?` · ${urg} pentru urgențe`:""}</small><span class="go" aria-hidden="true">→</span></a>
      </div>
-     <div class="hstats">${stat(open,"anunțuri deschise")}${stat(S.meseriasi.length,"meseriași")}${stat(S.oferte.length,"oferte trimise")}${stat(done,"lucrări câștigate")}</div>
+     <div class="hstats"><div class="hs"><b>0 lei</b><span>comision, pentru oricine</span></div><div class="hs"><b>${respMedian()}</b><span>până la prima ofertă (median)</span></div>${stat(ORASE.length,"orașe acoperite")}<div class="hs"><b>24/7</b><span>postezi oricând, fără cont</span></div></div>
      <div class="minis"><a href="#chat">+ Postează o problemă</a><a href="#devino-meserias">Sunt meseriaș</a><a href="#cum-functioneaza">Cum funcționează</a></div>
    </div></section>`;
 }
@@ -1596,11 +1712,11 @@ function jobCard(a){
   const n = S.oferte.filter(o=>o.anuntId===a.id).length;
   const pics = (a.poze||[]).map(p=>safeSrc(p.url)).filter(Boolean).slice(0,3);
   return `<a class="job${a.urgenta==="urgent" && isOpen(a)?" is-urg":""}" href="#anunt-${esc(a.id)}">
-    <span class="ic">${icon(a.categorie)}</span>
-    <div class="top"><span>${esc(a.categorie)}</span><span class="dot"></span><span>${esc(a.oras)}${a.zona?", "+esc(a.zona):""}</span><span class="dot"></span><span>${cand(T(a))}</span>
+    ${pics.length ? `<span class="ic jph"><img src="${esc(pics[0])}" alt="" loading="lazy"></span>` : `<span class="ic jart" style="--a:${(CATHUE[a.categorie]||CATHUE.Altele)[0]};--b:${(CATHUE[a.categorie]||CATHUE.Altele)[1]}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[a.categorie]||ICONS.Altele}</svg></span>`}
+    <div class="top"><span>${esc(a.categorie)}</span><span class="dot"></span><span>${esc(a.oras)}${a.zona?", "+esc(a.zona):""}${F.geo && GEO[a.oras] ? ` · ${kmTo(a)} km` : ""}</span><span class="dot"></span><span>${cand(T(a))}</span>
       ${a.urgenta==="urgent"?`<span class="chip urg">Urgent</span>`:""}${a.grup?`<span class="chip open">👥 Grup · ${1+(a.vecini||[]).length}</span>`:""}${a.demo?`<span class="chip demo">exemplu</span>`:""}${mine(a)?`<span class="chip gold">al tău</span>`:""}</div>
     <h3>${esc(a.titlu)}</h3><p>${esc(a.descriere)}</p>
-    ${pics.length?`<div class="thumbs">${pics.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div>`:""}
+    ${pics.length>1?`<div class="thumbs">${pics.slice(1).map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div>`:""}
     <div class="side"><div class="budget"><small>Buget</small>${lei(a.buget)}</div>
       ${stareChip(a)}
       <span class="mono meta" style="font-size:12px">${plural(n,"ofertă","oferte")}</span></div>
@@ -1614,28 +1730,47 @@ function urgentNow(){
    ${list.length ? `<div class="ulist">${list.map(m=>{ const r = ratingOf(m.id); return `<div class="ucard"><a href="#meserias-${esc(m.id)}" class="un"><b>${esc(m.nume)}</b><span>${esc((m.categorii||[]).slice(0,2).join(" · "))}${r.n?` · ★ ${r.avg.toFixed(1)}`:""}</span></a>${contactBtns(m.telefon, "Bună ziua! Am o urgență, v-am găsit pe Meșteri la Ușă.")}</div>`; }).join("")}</div>`
    : `<p class="meta">Niciun meseriaș de urgență în acest oraș încă. <a href="#chat">Postează urgența</a> și meseriașii din zonă sunt anunțați.</p>`}</section>`;
 }
+function kmTo(a){
+  const g = GEO[a.oras]; if(!F.geo || !g) return 9999;
+  const R = 6371, r = x => x*Math.PI/180, dLa = r(g[1]-F.geo.lat), dLo = r(g[0]-F.geo.lon);
+  const h = Math.sin(dLa/2)**2 + Math.cos(r(F.geo.lat))*Math.cos(r(g[1]))*Math.sin(dLo/2)**2;
+  return Math.round(2*R*Math.asin(Math.sqrt(h)));
+}
+function nearBar(){
+  if(!F.geo) return `<div class="nearbar"><button type="button" class="btn ghost small" data-near>📍 Lângă mine</button><span class="meta">Vezi doar anunțurile pe o rază de câțiva km de tine. Locația rămâne în telefonul tău.</span></div>`;
+  return `<div class="nearbar on"><span class="nb"><b>📍 Lângă mine</b> · rază <output id="raza-o">${F.raza}</output> km</span>
+    <input type="range" id="f-raza" min="5" max="300" step="5" value="${F.raza}" aria-label="Rază în kilometri">
+    <button type="button" class="btn ghost small" data-near-off>Toată țara</button>
+    <small class="meta">Distanța e calculată până în centrul orașului din anunț.</small></div>`;
+}
 function jobsView(){
   const q = F.q.trim().toLowerCase();
   const nOf = id => S.oferte.filter(o=>o.anuntId===id).length;
   let list = S.anunturi.filter(a =>
     (!F.cat || a.categorie === F.cat) && (!F.oras || a.oras === F.oras) &&
     (!F.status || stare(a)===F.status) &&
-    (!F.urg || a.urgenta==="urgent") && (!F.mine || fitsMe(a)) &&
+    (!F.urg || a.urgenta==="urgent") && (!F.mine || fitsMe(a)) && (!F.geo || kmTo(a) <= F.raza) &&
     (!q || (a.titlu+" "+a.descriere+" "+(a.zona||"")+" "+a.categorie).toLowerCase().includes(q)));
   const urgOpen = S.anunturi.filter(a=>a.urgenta==="urgent" && isOpen(a) && (!F.oras || a.oras===F.oras) && (!F.mine || fitsMe(a))).length;
   if(F.sort==="rec") list.sort((a,b)=>((b.urgenta==="urgent"&&isOpen(b))-(a.urgenta==="urgent"&&isOpen(a))) || (T(b)||0)-(T(a)||0));
   else if(F.sort==="buget") list.sort((a,b)=>(b.buget||0)-(a.buget||0));
+  else if(F.sort==="bugetmic") list.sort((a,b)=>(a.buget||1e9)-(b.buget||1e9));
+  else if(F.sort==="aproape") list.sort((a,b)=>kmTo(a)-kmTo(b) || T(b)-T(a));
   else if(F.sort==="urgente") list.sort((a,b)=>(b.urgenta==="urgent")-(a.urgenta==="urgent") || T(b)-T(a));
   else if(F.sort==="putine") list.sort((a,b)=>nOf(a.id)-nOf(b.id) || T(b)-T(a));
   else list.sort((a,b)=>(T(b)||0)-(T(a)||0));
   const shown = list.slice(0, matchMedia("(max-width:700px)").matches && F.shown === PAGE ? 4 : F.shown);
   return pageHead("Anunțuri", "Lucrări care așteaptă oferte. Meseriașii văd aici ce e de făcut în orașul lor.", "Caută: robinet, priză, gresie, gazon…", "Caută în anunțuri", `<a class="btn signal" href="#chat">+ Postează</a>`) + `<div class="layout">${filterBar(true)}<section aria-live="polite" aria-busy="${mode==="loading"}">
-    <div class="listhead"><h2>${F.mine && workSpecs().length ? "Lucrări pentru tine" : F.cat ? esc(F.cat) : "Toate anunțurile"}${F.oras ? " · " + esc(F.oras) : ""} <span class="meta mono">(${list.length})</span></h2>
+    ${mode==="loading" ? "" : mapView("jobs")}
+    ${nearBar()}
+    <div class="listhead"><h2>${F.mine && workSpecs().length ? "Lucrări pentru tine" : F.cat ? esc(F.cat) : "Toate anunțurile"}${F.oras ? " · " + esc(F.oras) : ""} <span class="cnt">${list.length} ${list.length===1?"anunț":"anunțuri"}</span></h2>
       <div class="sort"><label for="f-sort">Ordonează</label><select id="f-sort">
         <option value="rec" ${F.sort==="rec"?"selected":""}>Urgente, apoi cele noi</option>
         <option value="noi" ${F.sort==="noi"?"selected":""}>Cele mai noi</option>
         <option value="putine" ${F.sort==="putine"?"selected":""}>Cu puține oferte</option>
-        <option value="buget" ${F.sort==="buget"?"selected":""}>Buget mare</option></select></div></div>
+        <option value="buget" ${F.sort==="buget"?"selected":""}>Buget mare</option>
+        <option value="bugetmic" ${F.sort==="bugetmic"?"selected":""}>Buget mic</option>
+        ${F.geo?`<option value="aproape" ${F.sort==="aproape"?"selected":""}>Cele mai apropiate</option>`:""}</select></div></div>
     ${workPanel()}
     ${urgOpen && mode!=="loading" ? `<div class="urgbar"><span class="t"><span class="urgdot" aria-hidden="true"></span><span><b>${plural(urgOpen,"urgență deschisă","urgențe deschise")}</b>${F.oras?" în "+esc(F.oras):""} acum. Apar primele în listă și sus în contul meseriașilor care acceptă urgențe.</span></span><button type="button" class="btn small ${F.urg?"":"ghost"}" data-urg aria-pressed="${F.urg}">${F.urg?"Arată toate anunțurile":"Doar urgențele"}</button></div>` : ""}
     <div class="list">${mode==="loading" ? `<div class="empty">Se încarcă anunțurile…</div>` :
@@ -2139,6 +2274,7 @@ document.addEventListener("change", e => {
   if(t.id === "f-oras"){ F.oras = t.value; F.shown = PAGE; saveUi(); render(); }
   if(t.id === "f-status"){ F.status = t.value; F.shown = PAGE; saveUi(); render(); }
   if(t.id === "f-sort"){ F.sort = t.value; render(); }
+  if(t.id === "f-raza"){ F.raza = +t.value; ls.set("mla-raza", F.raza); F.shown = PAGE; render(); }
   if(t.name === "categorie" && t.closest("#f-post")){ const b = $("#p-estim"); if(b) b.innerHTML = estimBox(t.value); }
   if(t.type === "file" && t.dataset.max){ addPhotos(t, [...t.files]); t.value = ""; }
 });
@@ -2239,7 +2375,7 @@ const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platfo
 function drawInstall(force){
   const el = $("#install"); if(!el) return;
   const off = ls.get("mla-inst-off"); 
-  if(standalone() || (!force && off && Date.now() - off < 7*864e5) || (!instEvt && !isIos && !force)){ el.hidden = true; return; }
+  if(standalone() || (!force && !instReady) || (!force && off && Date.now() - off < 7*864e5) || (!instEvt && !isIos && !force)){ el.hidden = true; return; }
   el.hidden = false;
   el.innerHTML = `<img src="icon-192.png" alt="" width="40" height="40"><span class="l"><b>Instalează aplicația Meșteri la Ușă</b><span class="meta">${instEvt ? "Gratuită, pornește direct de pe ecranul telefonului, merge și fără semnal." : isIos ? `Pe iPhone: apasă <b>Partajează</b> <span aria-hidden="true">⬆︎</span> jos în Safari, apoi <b>„Adaugă pe ecranul principal”</b>.` : "Deschide meniul browserului și alege „Instalează aplicația” sau „Adaugă pe ecranul principal”."}</span></span>${instEvt ? `<button type="button" class="btn signal small" data-install>Instalează</button>` : ""}<button type="button" class="x" data-install-off aria-label="Închide">✕</button>`;
 }
@@ -2251,7 +2387,8 @@ document.addEventListener("click", async e => {
   if(t.hasAttribute("data-install-off")){ ls.set("mla-inst-off", Date.now()); $("#install").hidden = true; return; }
   if(instEvt){ instEvt.prompt(); const r = await instEvt.userChoice.catch(()=>null); instEvt = null; drawInstall(); if(r && r.outcome === "dismissed") ls.set("mla-inst-off", Date.now()); }
 });
-setTimeout(() => drawInstall(), 1500);
+let instReady = false; const instGo = () => { if(instReady) return; instReady = true; drawInstall(); };
+addEventListener("scroll", () => { if(scrollY > 700) instGo(); }, {passive:true}); setTimeout(instGo, 25000);
 function drawCookie(force){ const c = $("#cookie"); if(c) c.hidden = !force && !!ls.get("mla-cookie"); }
 document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-cookie-ok],[data-cookie-show]"); if(!t) return;
   if(t.hasAttribute("data-cookie-show")){ e.preventDefault(); drawCookie(true); return; }
@@ -2282,6 +2419,46 @@ document.addEventListener("click", e => {
   const dark = (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
   document.documentElement.dataset.theme = dark ? "light" : "dark"; ls.set("mla-theme", dark ? "light" : "dark");
 });
+document.addEventListener("input", e => { if(e.target.id === "f-raza"){ const o = $("#raza-o"); if(o) o.textContent = e.target.value; } });
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-near],[data-near-off]"); if(!t) return;
+  if(t.hasAttribute("data-near-off")){ F.geo = null; ls.del ? ls.del("mla-geo") : ls.set("mla-geo", null); if(F.sort==="aproape") F.sort = "rec"; render(); return; }
+  if(!navigator.geolocation){ toast("Browserul nu poate afla locația."); return; }
+  toast("Caut locația ta…");
+  navigator.geolocation.getCurrentPosition(p => { F.geo = {lat:+p.coords.latitude.toFixed(3), lon:+p.coords.longitude.toFixed(3)}; ls.set("mla-geo", F.geo); F.oras = ""; F.sort = "aproape"; F.shown = PAGE; saveUi(); render(); },
+    () => toast("Nu am primit acces la locație. Alege orașul de pe hartă."), {timeout:8000, maximumAge:6e5});
+});
+
+/* ===== ecrane din meniu ===== */
+const simpleHead = (t, sub) => `<section class="phead"><div><h1>${t}</h1><p class="meta">${sub}</p></div></section>`;
+function urgentView(){
+  const jobs = S.anunturi.filter(a => a.urgenta==="urgent" && isOpen(a) && (!F.oras || a.oras===F.oras)).sort((a,b)=>T(b)-T(a));
+  return simpleHead("Urgent acum", "Țeava spartă, fără curent, ușa blocată: meseriași care vin azi și lucrările urgente deschise.")
+    + urgentNow()
+    + `<section class="sect"><div class="listhead"><h2>Urgențe deschise${F.oras?" · "+esc(F.oras):""} <span class="cnt">${jobs.length}</span></h2><a class="btn signal" href="#chat">+ Am o urgență</a></div>
+      <div class="list">${jobs.length ? jobs.map(jobCard).join("") : `<div class="empty"><b>Nicio urgență deschisă acum.</b><span>Dacă ai una, postează și meseriașii de urgență din oraș sunt anunțați pe loc.</span><a class="btn" href="#chat">Postează urgența</a></div>`}</div></section>`;
+}
+function grupView(){
+  const jobs = S.anunturi.filter(a => a.grup && isOpen(a)).sort((a,b)=>T(b)-T(a));
+  return simpleHead("Lucrări de grup", "Vecinii din același bloc sau de pe aceeași stradă cer împreună: meseriașul vine o dată, prețul pe apartament scade.")
+    + `<div class="gsteps"><div><b>1</b><span>Postezi lucrarea și alegi „De grup”.</span></div><div><b>2</b><span>Trimiți linkul vecinilor pe WhatsApp, ei se alătură cu un clic.</span></div><div><b>3</b><span>Meseriașii fac o ofertă pentru toți, cu preț pe apartament.</span></div></div>
+      <div class="listhead"><h2>Lucrări de grup deschise <span class="cnt">${jobs.length}</span></h2><a class="btn signal" href="#chat">+ Pornește o lucrare de grup</a></div>
+      <div class="list">${jobs.length ? jobs.map(jobCard).join("") : `<div class="empty"><b>Nicio lucrare de grup deschisă încă.</b><span>Revizia centralelor din bloc, curățarea subsolului, interfonul nou: pornește tu prima.</span><a class="btn" href="#chat">Pornește una</a></div>`}</div>`;
+}
+function preturiView(){
+  return simpleHead("Prețuri orientative", "Cât costă manopera de obicei, pe categorii. Te ajută să pui un buget corect și să compari ofertele.")
+    + `<div class="pgrid">${CATEGORII.filter(c=>ESTIMARI[c]).map(c=>`<div class="pcard"><div class="ph">${catTile(c, 30)}<b>${esc(c)}</b></div>${estimBox(c, false)}<a class="btn ghost small" href="#chat" data-cat-post="${esc(c)}">Cere oferte pentru ${esc(c.toLowerCase())}</a></div>`).join("")}</div>
+      <p class="meta">Pentru fiecare meserie și oraș există și o pagină dedicată: <a href="meserii/">meseriași pe orașe</a>.</p>`;
+}
+/* meniul de pe telefon */
+function menu(open){ const m = $("#mnav"), b = $("[data-menu]"); if(!m) return; m.hidden = !open; b && b.setAttribute("aria-expanded", open); document.documentElement.classList.toggle("noscroll", open); if(open) m.querySelector("a")?.focus(); }
+document.addEventListener("click", e => {
+  const t = e.target;
+  if(t.closest && t.closest("[data-menu]")){ menu(true); return; }
+  if(t.closest && (t.closest("[data-menu-close]") || t.id === "mnav" || t.closest("#mnav a"))){ menu(false); }
+});
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#mnav")?.hidden) menu(false); });
+window.addEventListener("hashchange", () => menu(false));
 function nearestCity(lon, lat){ let best = null, bd = 1e9; for(const [c,[x,y]] of Object.entries(GEO)){ const d = (x-lon)**2*0.5 + (y-lat)**2; if(d < bd){ bd = d; best = c; } } return bd < 1.2 ? best : null; }
 function detectCity(cb){
   if(!navigator.geolocation){ toast("Browserul nu poate afla locația."); return; }
@@ -2292,7 +2469,8 @@ function detectCity(cb){
 document.addEventListener("click", e => { const u = e.target.closest && e.target.closest("[data-urgent]"); if(u){ e.preventDefault(); $("#urgent")?.scrollIntoView({behavior:"smooth", block:"start"}); return; } });
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-geo]"); if(!b) return;
   detectCity(c => { const sel = document.getElementById(b.dataset.geo); if(sel){ sel.value = c; sel.dispatchEvent(new Event("input", {bubbles:true})); sel.dispatchEvent(new Event("change", {bubbles:true})); } else { F.oras = c; saveUi(); render(); } }); });
-function pickCity(g){ const c = g.dataset.city; F.oras = F.oras === c ? "" : c; F.shown = PAGE; saveUi(); render(); $(".listhead")?.scrollIntoView({behavior:"smooth", block:"start"}); }
+document.addEventListener("toggle", e => { if(e.target.classList && e.target.classList.contains("mapcard")) ls.set("mla-map-closed", !e.target.open); }, true);
+function pickCity(g){ const c = g.dataset.city; F.oras = !c || F.oras === c ? "" : c; F.shown = PAGE; saveUi(); render(); $(".listhead")?.scrollIntoView({behavior:"smooth", block:"start"}); }
 document.addEventListener("click", e => { const g = e.target.closest && e.target.closest(".city"); if(g) pickCity(g); });
 document.addEventListener("keydown", e => { const g = e.target.closest && e.target.closest(".city"); if(g && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); pickCity(g); } });
 document.addEventListener("keydown", e => {
