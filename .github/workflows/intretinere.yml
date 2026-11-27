@@ -22,5 +22,5 @@ jobs:
         run: |
           git config user.name "robot-intretinere"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A config.js data.json tools/ultima-verificare.txt
+          git add -A config.js data.json tools/
           if git diff --cached --quiet; then echo "Nimic nou."; else git commit -m "Întreținere automată $(date -u +%F)" && git push; fi
