@@ -29,7 +29,7 @@ self.addEventListener("notificationclick", e => {
 async function checkNew() {
   const c = await caches.open("mla-prefs"); const r = await c.match("prefs"); if (!r) return;
   const p = await r.json(); if (!p.on || !p.store) return;
-  let d; try { d = await (await fetch(p.store, {cache: "no-store"})).json(); } catch { return; }
+  let d; try { d = await (await fetch(p.store, {cache: "no-store"})).json(); if (Array.isArray(d)) d = (d[0] || {}).doc || {}; } catch { return; }
   const since = p.seen || 0, mine = new Set(p.mine || []);
   const jobs = (d.anunturi || []).filter(a => (a.creatLa || 0) > since && a.autorId !== p.uid && a.status !== "atribuit" &&
     (p.specs || []).some(s => (s.cats || []).includes(a.categorie) && (!(s.orase || []).length || s.orase.includes(a.oras))));

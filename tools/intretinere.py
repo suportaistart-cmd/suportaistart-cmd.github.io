@@ -12,9 +12,15 @@ H = {"Content-Type": "application/json", "Accept": "application/json", "User-Age
 DAY = 864e5; now = time.time() * 1000
 
 def req(method, url, body=None):
+    sb = "/rest/v1/" in url
+    if sb and method == "PUT": method, body = "PATCH", {"doc": body}
     data = json.dumps(body, ensure_ascii=False).encode() if body is not None else None
-    r = urllib.request.urlopen(urllib.request.Request(url, data=data, method=method, headers=H), timeout=30)
-    return r, r.read()
+    h = dict(H, Prefer="return=minimal") if sb else H
+    r = urllib.request.urlopen(urllib.request.Request(url, data=data, method=method, headers=h), timeout=30)
+    raw = r.read()
+    if sb and method == "GET":
+        j = json.loads(raw or b"[]"); raw = json.dumps((j[0] or {}).get("doc") or {} if j else {}).encode()
+    return r, raw
 
 def store_url():
     m = re.search(r'"store"\s*:\s*"([^"]*)"', open(CFG, encoding="utf-8").read()); return m.group(1) if m else ""
@@ -64,7 +70,16 @@ def main():
         except Exception as e: print("Curățarea nu a putut fi salvată:", e)
     old = load_backup()
     if any((old.get(c) or []) != cleaned.get(c) for c in COLS) or "seeded" in cleaned and old.get("seeded") != cleaned.get("seeded"):
-        json.dump(cleaned, open(BACKUP, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        public = json.loads(json.dumps(cleaned))
+        for c in COLS:
+            for x in public.get(c, []):
+                for k in ("contact", "telefon"): x.pop(k, None)
+        json.dump(public, open(BACKUP, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        if "/rest/v1/" in url:
+            try:
+                b = url.split("?")[0]; k = url.split("apikey=")[1].split("&")[0]
+                urllib.request.urlopen(urllib.request.Request(b + "?apikey=" + k, data=json.dumps({"id": "copie", "doc": cleaned}, ensure_ascii=False).encode(), method="POST", headers=dict(H, Prefer="resolution=merge-duplicates,return=minimal")), timeout=30)
+            except Exception as e: print("Copia completă în Supabase nu s-a salvat:", e)
         print("Copie de siguranță actualizată.")
     # semn de viață săptămânal, ca GitHub să nu oprească robotul pe un repository fără activitate
     hb = os.path.join(ROOT, "tools", "ultima-verificare.txt")

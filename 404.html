@@ -1048,7 +1048,7 @@ function remoteDb(url){
   const emit = () => { for(const c of COLS) (subs[c]||[]).forEach(fn => fn({docs: data[c].map(d => ({id:d.id, data:() => d})), metadata:{fromCache:false}})); };
   async function get(){
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000);
-    try{ const r = await fetch(url, {cache:"no-store", headers:{Accept:"application/json"}, signal:ctl.signal}); if(!r.ok) throw {code:"http_"+r.status}; return clean(await r.json()); }
+    try{ const r = await fetch(url, {cache:"no-store", headers:{Accept:"application/json"}, signal:ctl.signal}); if(!r.ok) throw {code:"http_"+r.status}; let j = await r.json(); if(Array.isArray(j)) j = (j[0]||{}).doc || {}; return clean(j); }
     finally{ clearTimeout(t); }
   }
   async function pull(){ const d = await get(); const ch = !data || JSON.stringify(d) !== JSON.stringify(data); data = d; ls.set("mla-cache", data); if(ch) emit(); return data; }
@@ -1058,7 +1058,7 @@ function remoteDb(url){
       const fresh = await get(); fn(fresh); fresh.v = (fresh.v||0) + 1; fresh.upd = Date.now();
       const body = JSON.stringify(fresh);
       if(body.length > 1900000) throw {code:"quota_exceeded"};
-      const r = await fetch(url, {method:"PUT", headers:{"Content-Type":"application/json", Accept:"application/json"}, body});
+      const sb = /\/rest\/v1\//.test(url); const r = await fetch(url, {method: sb ? "PATCH" : "PUT", headers: sb ? {"Content-Type":"application/json", Prefer:"return=minimal"} : {"Content-Type":"application/json", Accept:"application/json"}, body: sb ? JSON.stringify({doc: fresh, actualizat: new Date().toISOString()}) : body});
       if(!r.ok) throw {code: r.status === 413 ? "quota_exceeded" : "network"};
       data = fresh; ls.set("mla-cache", data); emit();
     });

@@ -14,7 +14,7 @@
 <section class="card"><h2>Acum pe platformă în Bacău</h2><div id="live" class="live"><p class="meta">Se încarcă anunțurile și meseriașii…</p></div></section>
 <script src="../../config.js"></script>
 <script>(async()=>{const cat="Lăcătușerie",oras="Bacău",rel="../../";const box=document.getElementById("live");const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const get=async u=>{const c=new AbortController();setTimeout(()=>c.abort(),7000);const r=await fetch(u,{cache:"no-store",signal:c.signal});if(!r.ok)throw 0;return r.json();};
+const get=async u=>{const c=new AbortController();setTimeout(()=>c.abort(),7000);const r=await fetch(u,{cache:"no-store",signal:c.signal});if(!r.ok)throw 0;const j=await r.json();return Array.isArray(j)?((j[0]||{}).doc||{}):j;};
 let d=null;const cfg=window.MLA_CONFIG||{};try{if(cfg.store)d=await get(cfg.store);}catch{}if(!d){try{d=await get(rel+"data.json");}catch{}}d=d||{};
 const real=(d.anunturi||[]).filter(a=>!a.demo).length>=8;const ok=x=>!(real&&x.demo)&&!((x.raportari||[]).length>=3);
 const an=(d.anunturi||[]).filter(a=>ok(a)&&a.status!=="atribuit"&&a.categorie===cat&&(!oras||a.oras===oras)).sort((a,b)=>(b.creatLa||0)-(a.creatLa||0)).slice(0,5);
