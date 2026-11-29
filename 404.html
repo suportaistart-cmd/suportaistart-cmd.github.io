@@ -794,8 +794,32 @@ nav.main a.reg{color:var(--ink);border:1px solid var(--line)}
 .pcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
 .pcard .ph{display:flex;align-items:center;gap:10px}.pcard .ph b{font-size:16.5px}
 .pcard .estim{margin:0}.pcard .btn{justify-self:start}
-</style>
 
+/* prima pagină: fluxul de oferte în dreapta, pe ecrane late */
+.homeart{display:none}
+@media (min-width:1100px){.hero2.home{grid-template-columns:minmax(0,1fr) 340px;column-gap:40px;align-items:center}.homeart{display:grid}.hero2.home .hcopy{max-width:none}}
+/* rafinări telefon */
+.lvl{white-space:nowrap}
+.trust{display:none}
+@media (max-width:700px){
+ .trust{display:flex;flex-wrap:wrap;gap:6px}
+ .trust span{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#E8F4EE;font-size:12.5px;font-weight:600;white-space:nowrap}
+ .pfoot nav a[href="#promovare"]{display:block}
+}
+@media (max-width:560px){
+ .job,.job.is-urg{grid-template-columns:minmax(0,1fr);padding:0 0 14px;overflow:hidden;gap:6px}
+ .job.is-urg{border-left:1px solid var(--line);border-top:4px solid var(--bad)}
+ .job>*,.job>p,.job>h3,.job>.top,.job>.side{margin-inline:14px}
+ .job .ic.jart,.job .ic.jph{grid-row:auto;grid-column:1;width:auto;height:116px;margin:0 0 6px;border-radius:0}
+ .job .ic.jart svg{width:52px;height:52px}
+ .job .side{grid-column:1}
+ .job h3{font-size:17.5px;line-height:1.25}
+ .ucard{flex-basis:84%}
+ .ucard .cbtns{flex-wrap:nowrap;width:100%}
+ .ucard .btn.call,.ucard .btn.wa{flex:1;justify-content:center;min-height:44px;padding-inline:10px}
+ .ucard .cbtns .mono{display:none}
+}
+</style>
 <script type="application/ld+json" id="ld-org">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://suportaistart-cmd.github.io/#org", "name": "Meșteri la Ușă", "alternateName": ["Mesteri la Usa", "Meșteri la Usa", "MesteriLaUsa", "Meseriași la ușă"], "url": "https://suportaistart-cmd.github.io/", "logo": "https://suportaistart-cmd.github.io/icon-512.png", "image": "https://suportaistart-cmd.github.io/og.png", "description": "Meșteri la Ușă (Mesteri la Usa): postezi gratuit problema din casă și primești oferte cu preț și termen de la meseriași din orașul tău, evaluați de alți clienți.", "areaServed": {"@type": "Country", "name": "România"}}</script>
 </head>
 <body>
@@ -1700,8 +1724,9 @@ function homeView(){
        <a class="door alt" href="#meseriasi"><span class="dic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><b>Meseriași</b><small>${plural(S.meseriasi.length,"meseriaș verificat","meseriași verificați")}${urg?` · ${urg} pentru urgențe`:""}</small><span class="go" aria-hidden="true">→</span></a>
      </div>
      <div class="hstats"><div class="hs"><b>0 lei</b><span>comision, pentru oricine</span></div><div class="hs"><b>${respMedian()}</b><span>până la prima ofertă (median)</span></div>${stat(ORASE.length,"orașe acoperite")}<div class="hs"><b>24/7</b><span>postezi oricând, fără cont</span></div></div>
+     <div class="trust"><span>✓ 0 lei comision</span><span>⚡ prima ofertă în ~${respMedian()}</span><span>📍 ${ORASE.length} orașe</span></div>
      <div class="minis"><a href="#chat">+ Postează o problemă</a><a href="#devino-meserias">Sunt meseriaș</a><a href="#cum-functioneaza">Cum funcționează</a></div>
-   </div></section>`;
+   </div><div class="hart homeart" aria-hidden="false">${heroFeed()}</div></section>`;
 }
 function pageHead(title, sub, ph, label, extra){
   return `<section class="phead"><div><h1>${title}</h1><p class="meta">${sub}</p></div><form class="search" role="search" data-search>${searchBox(ph, label)}${extra||""}</form></section>`;
