@@ -819,6 +819,36 @@ nav.main a.reg{color:var(--ink);border:1px solid var(--line)}
  .ucard .btn.call,.ucard .btn.wa{flex:1;justify-content:center;min-height:44px;padding-inline:10px}
  .ucard .cbtns .mono{display:none}
 }
+
+/* încearcă singur */
+ol.diy{margin:8px 0;padding-left:20px;display:grid;gap:6px}ol.diy li{line-height:1.45}
+/* trei iconițe sub butoanele mari */
+.feat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.feat3 a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#F2F7F4;text-decoration:none;min-width:0}
+.feat3 a:hover{background:rgba(255,255,255,.12)}
+.feat3 span{grid-row:1/span 2;font-size:20px}.feat3 b{font-size:14px;line-height:1.2}.feat3 small{font-size:11.5px;color:rgba(232,244,238,.7);line-height:1.2}
+@media (max-width:420px){.feat3 a{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;padding:8px 4px}.feat3 span{grid-row:auto;font-size:18px}.feat3 b{font-size:12.5px}.feat3 small{display:none}}
+/* explicație pe pagina „Cum funcționează” */
+.acordbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;margin:0 0 18px}
+.acordbox>div{display:grid;gap:6px;background:var(--brand-soft);border-radius:16px;padding:14px 16px}.acordbox span{color:var(--ink);opacity:.85;line-height:1.5}
+/* acord */
+.acordwrap{position:fixed;inset:0;z-index:90;background:rgba(6,21,15,.6);overflow:auto;padding:16px}
+.acord{max-width:760px;margin:0 auto;background:#fff;color:#111;border-radius:16px;padding:clamp(16px,4vw,36px);display:grid;gap:12px}
+.acord h1{font-size:clamp(24px,4vw,32px);margin:0}.acord h2{font-size:18px;margin:6px 0 0}
+.acord table{width:100%;border-collapse:collapse}.acord th,.acord td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid #ddd}.acord th{width:32%;color:#555;font-weight:600}
+.acord .meta{color:#555}.acord .fill{color:#888}.acord .small{font-size:12px}
+.acord ul.chk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.acord ul.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.acord ul.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#1F5A45}
+.acord .pz{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pzb{position:relative;display:grid;place-items:center;min-height:150px;border:2px dashed #bbb;border-radius:12px;cursor:pointer;overflow:hidden;text-align:center}.pzb span{display:grid;gap:4px;padding:10px;font-weight:600}.pzb small{font-weight:400;color:#777;font-size:12px}.pzb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pzb.has span{display:none}
+@media print{.pzb:not(.has) small{display:none}}
+.acord .sign{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}.acord .sign span{display:block;border-bottom:1px solid #333;height:40px}
+.acord-actions{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:-16px;background:#fff;padding:8px 0;z-index:1}
+@media print{body>*:not(.acordwrap){display:none!important}.acordwrap{position:static;background:none;padding:0;overflow:visible}.acord{border-radius:0;padding:0;max-width:none}.acord-actions{display:none}}
+/* carnetul casei */
+.carnet{display:grid;gap:8px}
+.cr{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.cr .ci{font-size:22px;flex:none}.cr .l{display:grid;gap:3px;flex:1 1 220px;min-width:0}
+.cr.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}.cr.due{border-color:var(--signal);background:color-mix(in srgb,var(--signal) 10%,var(--surface))}
+.cdate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:4px}.cdate input{font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:38px}
 </style>
 <script type="application/ld+json" id="ld-org">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://suportaistart-cmd.github.io/#org", "name": "Meșteri la Ușă", "alternateName": ["Mesteri la Usa", "Meșteri la Usa", "MesteriLaUsa", "Meseriași la ușă"], "url": "https://suportaistart-cmd.github.io/", "logo": "https://suportaistart-cmd.github.io/icon-512.png", "image": "https://suportaistart-cmd.github.io/og.png", "description": "Meșteri la Ușă (Mesteri la Usa): postezi gratuit problema din casă și primești oferte cu preț și termen de la meseriași din orașul tău, evaluați de alți clienți.", "areaServed": {"@type": "Country", "name": "România"}}</script>
 </head>
@@ -962,17 +992,17 @@ function reportBtn(col, x){
 const REGULI = [
   {cat:"Centrale și climatizare", kw:["gaz","miros de gaz"], diag:"Posibilă scurgere de gaz", cauze:["Racord slăbit la aragaz sau centrală","Garnitură uzată la contor","Furtun de gaz fisurat"], urg:"urgent", sig:"Închide robinetul de gaz, deschide geamurile, nu aprinde lumina și nu folosi telefonul în încăpere. Sună la 112 sau la distribuitorul de gaz.", meserias:"instalator autorizat ANRE pentru gaz", pi:0, w:5},
   {cat:"Instalații sanitare", kw:["inund","spart","curge mult","tasneste","izbucneste","teava sparta"], diag:"Țeavă sau racord spart", cauze:["Țeavă veche corodată","Racord flexibil fisurat","Robinet de trecere defect"], urg:"urgent", sig:"Oprește apa de la robinetul general și scoate din priză aparatele din zona udă.", meserias:"instalator", pi:0, w:4},
-  {cat:"Instalații sanitare", kw:["picura","curge","robinet","baterie","sifon","teava","apa","scurge","chiuveta","dus","cada"], diag:"Scurgere la robinet, sifon sau racord", cauze:["Cartuș sau garnitură uzată la baterie","Sifon slăbit sau fisurat","Racord flexibil uzat"], urg:"saptamana", sig:"Pune un vas sub scurgere și închide robinetul de sub chiuvetă dacă există.", meserias:"instalator", pi:0, w:1},
-  {cat:"Instalații sanitare", kw:["infundat","desfund","nu se scurge","scurge greu","canal","miros de canal"], diag:"Scurgere înfundată", cauze:["Depuneri de grăsime sau păr în sifon","Coloană de canalizare înfundată","Ventilație a canalizării blocată"], urg:"saptamana", sig:"Nu turna soda caustică peste apă stătătoare; poate stropi.", meserias:"instalator", pi:1, w:2},
-  {cat:"Instalații sanitare", kw:["wc","vas","rezervor","bazin","toaleta"], diag:"Defect la rezervorul sau vasul WC", cauze:["Flotor sau mecanism de umplere defect","Garnitură de etanșare uzată","Vas fisurat"], urg:"saptamana", sig:"Închide robinetul de alimentare al rezervorului dacă apa curge continuu.", meserias:"instalator", pi:2, w:2},
+  {cat:"Instalații sanitare", kw:["picura","curge","robinet","baterie","sifon","teava","apa","scurge","chiuveta","dus","cada"], diag:"Scurgere la robinet, sifon sau racord", cauze:["Cartuș sau garnitură uzată la baterie","Sifon slăbit sau fisurat","Racord flexibil uzat"], urg:"saptamana", sig:"Pune un vas sub scurgere și închide robinetul de sub chiuvetă dacă există.", meserias:"instalator", pi:0, w:1, diy:["Închide robinetul mic de sub chiuvetă ca să oprești apa.", "Pune hârtie uscată sub racorduri și sifon, ca să vezi exact de unde picură.", "Dacă picură la sifon, strânge cu mâna piulițele de plastic (fără clește, ca să nu crape).", "Dacă picură din gura robinetului și cu maneta închisă, e cartușul sau garnitura: notează marca bateriei pentru meseriaș."]},
+  {cat:"Instalații sanitare", kw:["infundat","desfund","nu se scurge","scurge greu","canal","miros de canal"], diag:"Scurgere înfundată", cauze:["Depuneri de grăsime sau păr în sifon","Coloană de canalizare înfundată","Ventilație a canalizării blocată"], urg:"saptamana", sig:"Nu turna soda caustică peste apă stătătoare; poate stropi.", meserias:"instalator", pi:1, w:2, diy:["Toarnă încet un ibric de apă foarte caldă în scurgere și așteaptă 5 minute.", "Folosește o ventuză (pompa de desfundat): astupă preaplinul cu o cârpă udă și pompează de 10–15 ori.", "Pune un lighean sub sifon, deșurubează cu mâna paharul sifonului și scoate părul și depunerile.", "Montează-l la loc strâns cu mâna și lasă apa să curgă un minut. Nu amesteca soluții chimice între ele."]},
+  {cat:"Instalații sanitare", kw:["wc","vas","rezervor","bazin","toaleta"], diag:"Defect la rezervorul sau vasul WC", cauze:["Flotor sau mecanism de umplere defect","Garnitură de etanșare uzată","Vas fisurat"], urg:"saptamana", sig:"Închide robinetul de alimentare al rezervorului dacă apa curge continuu.", meserias:"instalator", pi:2, w:2, diy:["Ridică capacul rezervorului.", "Dacă apa curge continuu în vas, ridică ușor plutitorul: dacă se oprește, coboară-i reglajul cu o tură.", "Verifică să nu agațe lanțul sau butonul clapeta de jos.", "Dacă tot curge, închide robinetul de sub rezervor până vine meseriașul."]},
   {cat:"Electrice", kw:["scantei","miros de ars","fum","ars","se topeste","electrocut"], diag:"Scurtcircuit sau supraîncălzire în instalație", cauze:["Contact slăbit într-o priză sau doză","Cablu subdimensionat","Aparat defect cu izolație deteriorată"], urg:"urgent", sig:"Oprește siguranța circuitului sau tabloul general și nu atinge priza sau aparatul.", meserias:"electrician autorizat ANRE", pi:2, w:5},
-  {cat:"Electrice", kw:["siguranta","sare","priza","intrerupator","curent","tablou","nu merge lumina","sigurante","diferential"], diag:"Defect pe un circuit electric", cauze:["Aparat cu scurgere la masă care declanșează diferențialul","Circuit supraîncărcat","Priză sau întrerupător defect"], urg:"saptamana", sig:"Scoate din priză aparatele de pe circuitul afectat și reconectează-le pe rând ca să vezi care declanșează siguranța.", meserias:"electrician autorizat", pi:2, w:1},
+  {cat:"Electrice", kw:["siguranta","sare","priza","intrerupator","curent","tablou","nu merge lumina","sigurante","diferential"], diag:"Defect pe un circuit electric", cauze:["Aparat cu scurgere la masă care declanșează diferențialul","Circuit supraîncărcat","Priză sau întrerupător defect"], urg:"saptamana", sig:"Scoate din priză aparatele de pe circuitul afectat și reconectează-le pe rând ca să vezi care declanșează siguranța.", meserias:"electrician autorizat", pi:2, w:1, diy:["Scoate din priză toate aparatele de pe circuitul care a sărit.", "Ridică siguranța sau diferențialul din tablou.", "Dacă ține, bagă aparatele în priză pe rând: cel la care sare din nou e vinovatul. Nu-l mai folosi.", "Dacă sare imediat, chiar cu toate aparatele scoase, nu mai insista: cheamă un electrician."]},
   {cat:"Electrice", kw:["bec","lustra","lumina","spot","corp de iluminat","led"], diag:"Montaj sau defect la iluminat", cauze:["Bec sau sursă LED arsă","Dulie sau conexiune slăbită","Întrerupător defect"], urg:"normal", sig:"Oprește siguranța circuitului înainte să umbli la corpul de iluminat.", meserias:"electrician", pi:1, w:1},
-  {cat:"Centrale și climatizare", kw:["centrala","calorifer","caldura","apa calda","nu incalzeste","boiler","frig","presiune"], diag:"Defect la centrala termică sau la circuitul de încălzire", cauze:["Presiune scăzută în instalație","Aer în calorifere","Senzor sau pompă de circulație defectă"], urg:"saptamana", sig:"Verifică presiunea pe manometrul centralei (normal 1–2 bar). Dacă simți miros de gaz, închide robinetul de gaz.", meserias:"tehnician autorizat ISCIR pentru centrale", pi:0, w:2},
+  {cat:"Centrale și climatizare", kw:["centrala","calorifer","caldura","apa calda","nu incalzeste","boiler","frig","presiune"], diag:"Defect la centrala termică sau la circuitul de încălzire", cauze:["Presiune scăzută în instalație","Aer în calorifere","Senzor sau pompă de circulație defectă"], urg:"saptamana", sig:"Verifică presiunea pe manometrul centralei (normal 1–2 bar). Dacă simți miros de gaz, închide robinetul de gaz.", meserias:"tehnician autorizat ISCIR pentru centrale", pi:0, w:2, diy:["Uită-te la manometrul centralei: sub 1 bar înseamnă presiune prea mică.", "Deschide încet robinetul de umplere până la 1,2–1,5 bar, apoi închide-l bine.", "Apasă butonul Reset al centralei și așteaptă 2 minute.", "Dacă un calorifer e rece sus, aerisește-l cu cheița, cu o cârpă dedesubt, până iese doar apă. Apoi verifică iar presiunea.", "Dacă simți miros de gaz, oprește-te, aerisește și sună la 112."]},
   {cat:"Centrale și climatizare", kw:["aer conditionat","clima","ac ","aparat de aer","nu raceste","picura apa din aer"], diag:"Aparatul de aer condiționat are nevoie de igienizare sau verificare", cauze:["Filtre și schimbător murdare","Lipsă de freon","Furtun de condens înfundat"], urg:"normal", sig:"Oprește aparatul dacă picură apă pe pereți sau pe prize.", meserias:"tehnician frigotehnist", pi:1, w:2},
   {cat:"Lăcătușerie", kw:["blocat","nu pot intra","cheie","yala","incuietoare","butuc","am ramas afara","usa nu se deschide"], diag:"Încuietoare blocată sau yală defectă", cauze:["Cheie ruptă sau uzată","Butuc (yală) defect","Mecanism de închidere dereglat"], urg:"urgent", sig:"Nu forța cheia; poți rupe butucul și crește costul.", meserias:"lăcătuș", pi:0, w:2},
-  {cat:"Tâmplărie și mobilă", kw:["termopan","fereastra","geam","balama","usa","trage curent","dulap","mobila","pat","montaj","bucatarie","sertar"], diag:"Reglaj sau montaj de tâmplărie ori mobilă", cauze:["Balamale dereglate","Garnituri uzate","Feronerie slăbită"], urg:"normal", sig:"", meserias:"tâmplar sau montator", pi:0, w:1},
-  {cat:"Electrocasnice", kw:["masina de spalat","frigider","cuptor","plita","aragaz","congelator","uscator","masina de vase","nu evacueaza","nu centrifugheaza","nu raceste"], diag:"Defect la un aparat electrocasnic", cauze:["Pompă de evacuare sau filtru înfundat","Termostat sau senzor defect","Placă electronică defectă"], urg:"saptamana", sig:"Scoate aparatul din priză până vine tehnicianul.", meserias:"tehnician de electrocasnice", pi:0, w:2},
+  {cat:"Tâmplărie și mobilă", kw:["termopan","fereastra","geam","balama","usa","trage curent","dulap","mobila","pat","montaj","bucatarie","sertar"], diag:"Reglaj sau montaj de tâmplărie ori mobilă", cauze:["Balamale dereglate","Garnituri uzate","Feronerie slăbită"], urg:"normal", sig:"", meserias:"tâmplar sau montator", pi:0, w:1, diy:["Verifică dacă mânerul e rotit complet (în jos la închis).", "Curăță garnitura și marginea tocului de praf și nisip.", "La termopan, ușa sau geamul care atinge jos se reglează din balamaua de jos, cu o cheie imbus de 4 mm, câte un sfert de tură.", "Pune puțin spray siliconic pe feronerie și deschide-închide de câteva ori."], diyKw:["geam","fereastra","termopan","usa","balama","trage curent"]},
+  {cat:"Electrocasnice", kw:["masina de spalat","frigider","cuptor","plita","aragaz","congelator","uscator","masina de vase","nu evacueaza","nu centrifugheaza","nu raceste"], diag:"Defect la un aparat electrocasnic", cauze:["Pompă de evacuare sau filtru înfundat","Termostat sau senzor defect","Placă electronică defectă"], urg:"saptamana", sig:"Scoate aparatul din priză până vine tehnicianul.", meserias:"tehnician de electrocasnice", pi:0, w:2, diy:["Scoate mașina de spălat din priză.", "Deschide capacul mic de jos, din față, și pune un vas plat și prosoape dedesubt.", "Deșurubează încet filtrul pompei și scoate scamele, monedele sau nasturii.", "Verifică să nu fie îndoit furtunul de evacuare, apoi pornește programul „Evacuare”."], diyKw:["masina de spalat","nu evacueaza","nu centrifugheaza"]},
   {cat:"Zugrăveli și finisaje", kw:["zugrav","vopsi","perete","glet","tapet","lavabil","mucegai","igrasie","fisura"], diag:"Lucrare de finisaje sau tratare a pereților", cauze:["Umezeală și condens (pentru mucegai)","Tencuială degradată","Strat vechi de vopsea care se cojește"], urg:"normal", sig:"La mucegai, aerisește des și caută sursa de umezeală înainte de zugrăvit.", meserias:"zugrav", pi:0, w:1},
   {cat:"Acoperișuri", kw:["acoperis","tigla","jgheab","burlan","ploua in casa","infiltr","pod","tabla"], diag:"Infiltrație sau defect la acoperiș", cauze:["Țigle sparte sau deplasate","Jgheaburi înfundate","Hidroizolație degradată"], urg:"saptamana", sig:"Pune vase sub picurare și mută obiectele de valoare din zonă.", meserias:"dulgher sau tinichigiu", pi:0, w:2},
   {cat:"Construcții și renovări", kw:["renov","gresie","faianta","rigips","sapa","baie complet","amenajare","demolare","zidarie"], diag:"Lucrare de renovare", cauze:["Necesită deviz la fața locului"], urg:"normal", sig:"", meserias:"echipă de renovări", pi:0, w:1},
@@ -989,13 +1019,14 @@ function diagnosticLocal(text){
   const est = (ESTIMARI[best.cat] || ESTIMARI.Altele)[best.pi] || ESTIMARI[best.cat][0];
   const iarna = [11,0,1].includes(new Date().getMonth());
   let urg = best.urg; if(best.cat === "Centrale și climatizare" && iarna && /nu incalzeste|frig|fara caldura|nu porneste/.test(n)) urg = "urgent";
-  return {sursa:"local", categorie:best.cat, titlu:"", diagnostic:best.diag, cauze:best.cauze, urgenta:urg, pret_min:est[1], pret_max:est[2], meserias:best.meserias, siguranta:best.sig,
+  const diy = best.diy && best.urg !== "urgent" && urg !== "urgent" && (!best.diyKw || best.diyKw.some(k => n.includes(norm(k)))) ? best.diy : null;
+  return {diy, sursa:"local", categorie:best.cat, titlu:"", diagnostic:best.diag, cauze:best.cauze, urgenta:urg, pret_min:est[1], pret_max:est[2], meserias:best.meserias, siguranta:best.sig,
     intrebari:["De când a apărut problema și dacă s-a agravat","Marca și vechimea aparatului sau a instalației, dacă e cazul","Etajul și dacă există acces ușor (lift, parcare)"]};
 }
 
 const GARANTII = [[0,"Fără garanție"],[30,"30 de zile"],[90,"90 de zile"],[180,"6 luni"],[365,"1 an"]];
 const garLabel = z => (GARANTII.find(g=>g[0]===Number(z))||[0,""])[1];
-const COLS = ["anunturi","meseriasi","oferte","recenzii","mesaje","reclame"];
+const COLS = ["anunturi","meseriasi","oferte","recenzii","mesaje","reclame","rezolvari"];
 const VIEWS = ["acasa","anunturi","meseriasi","urgent","grup","preturi","chat","posteaza","devino-meserias","contul-meu","cum-functioneaza","promovare"];
 const PAGE = 12, H = 3600e3;
 
@@ -1090,8 +1121,8 @@ const DEMO = {
 };
 
 /* ---------- stratul de date: baza partajată (db) sau, în lipsa ei, browserul ---------- */
-const S = {anunturi:[],meseriasi:[],oferte:[],recenzii:[],mesaje:[],reclame:[]};
-const RAW = {anunturi:[],meseriasi:[],oferte:[],recenzii:[],mesaje:[],reclame:[]};
+const S = {anunturi:[],meseriasi:[],oferte:[],recenzii:[],mesaje:[],reclame:[],rezolvari:[]};
+const RAW = {anunturi:[],meseriasi:[],oferte:[],recenzii:[],mesaje:[],reclame:[],rezolvari:[]};
 let demoRetired = false;
 function derive(){
   demoRetired = RAW.anunturi.filter(a=>!a.demo).length >= DEMO_PRAG;
@@ -1481,7 +1512,7 @@ function compareBlock(offers, a){
 function render(){
   const v = R.view;
   document.querySelectorAll("[data-nav]").forEach(a => a.setAttribute("aria-current", a.dataset.nav === v ? "page" : "false"));
-  const n = newCount();
+  const n = newCount() + carnetDue();
   document.querySelectorAll("[data-badge]").forEach(b => { b.hidden = !n; b.textContent = n; });
   const nj = newWork().length;
   document.querySelectorAll("[data-jobbadge]").forEach(b => { b.hidden = !nj; b.textContent = nj; b.title = "Lucrări noi pentru tine"; });
@@ -1574,23 +1605,32 @@ function chatView(){
   if(CH.step >= 1){
     out.push(me(esc(CH.text)));
     out.push(bot(CH.cat ? `Pare a fi <b>${esc(CH.cat)}</b>.${CH.diag?" "+esc(CH.diag):""}${CH.min?`<br>De obicei manopera costă <b class="mono">${lei(CH.min)} – ${lei(CH.max)}</b>.`:""}<br>Urgență: <b>${esc(URGENTE[CH.urg]||URGENTE.normal)}</b>.` : "Nu sunt sigur ce meserie trebuie. Alege tu categoria:",
-      CH.step === 1 ? `<div class="qr">${CH.cat?`<button type="button" class="qb on" data-ch-ok>Da, e corect</button>`:""}${CATEGORII.filter(c=>c!==CH.cat).map(c=>`<button type="button" class="qb" data-ch-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""));
+      CH.step === 1 && !CH.diy ? `<div class="qr">${CH.cat?`<button type="button" class="qb on" data-ch-ok>Da, e corect</button>`:""}${CATEGORII.filter(c=>c!==CH.cat).map(c=>`<button type="button" class="qb" data-ch-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""));
   }
-  if(CH.step >= 2){
+  if(CH.step === 1 && CH.diy){
+    out.push(bot(`<b>Încearcă întâi asta, durează 2 minute:</b><ol class="diy">${CH.diy.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><span class="meta">Dacă nu te simți sigur, sari peste și cheamă un meseriaș.</span>`,
+      `<div class="qr"><button type="button" class="qb" data-ch-diy-ok>✓ Am rezolvat singur</button><button type="button" class="qb on" data-ch-ok>Nu merge, vreau oferte</button>${CATEGORII.filter(c=>c!==CH.cat).map(c=>`<button type="button" class="qb" data-ch-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>`));
+  }
+  if(CH.step === 9){
+    out.push(me("✓ Am rezolvat singur"));
+    out.push(bot(`Bravo! Ai economisit drumul unui meseriaș. ${S.rezolvari.length > 1 ? `Cu tine, <b>${S.rezolvari.length}</b> probleme au fost rezolvate fără meseriaș.` : ""} Dacă problema revine, scrie-mi din nou și găsim meseriașul.`,
+      `<div class="qr"><button type="button" class="qb on" data-ch-reset>Altă problemă</button><a class="qb" href="#acasa">Înapoi acasă</a></div>`));
+  }
+  if(CH.step >= 2 && CH.step < 9){
     out.push(me(esc(CH.cat)));
     const guess = CH.oras || F.oras || ls.get("mla-oras") || "";
     out.push(bot("În ce oraș?", CH.step === 2 ? `<div class="qr">${[guess, ...ORASE.filter(o=>o!==guess)].filter(Boolean).map(o=>`<button type="button" class="qb${o===guess?" on":""}" data-ch-oras="${esc(o)}">${esc(o)}</button>`).join("")}</div>` : ""));
   }
-  if(CH.step >= 3){
+  if(CH.step >= 3 && CH.step < 9){
     out.push(me(esc(CH.oras)));
     out.push(bot("E doar pentru tine sau și pentru vecini? La o lucrare de grup (revizie centrală, curățenie pe scară, acoperiș) vă alăturați mai mulți și cereți un preț de grup.",
       CH.step === 3 ? `<div class="qr"><button type="button" class="qb on" data-ch-grup="0">Doar pentru mine</button><button type="button" class="qb" data-ch-grup="1">👥 Și pentru vecini</button></div>` : ""));
   }
-  if(CH.step >= 4){
+  if(CH.step >= 4 && CH.step < 9){
     out.push(me(CH.grup ? "👥 Și pentru vecini" : "Doar pentru mine"));
     out.push(bot("Ultimul pas: cum te cheamă și la ce număr te poate suna meseriașul pe care îl alegi? Numărul îl vede doar el, după ce îi accepți oferta."));
   }
-  if(CH.step >= 5 && CH.id){
+  if(CH.step >= 5 && CH.step < 9 && CH.id){
     const a = S.anunturi.find(x=>x.id===CH.id);
     out.push(me(`${esc(CH.nume||"")}`));
     out.push(bot(`Gata! Am trimis problema la meseriașii din <b>${esc(CH.oras)}</b>. Ofertele apar aici, în conversație, imediat ce sunt trimise.${CH.grup?` <br><a href="#anunt-${esc(CH.id)}">Invită vecinii</a> să se alăture lucrării.`:""}`));
@@ -1609,6 +1649,11 @@ function chatView(){
 }
 document.addEventListener("input", e => { const t = e.target; if(t.id === "ch-text") CHD.text = t.value; if(t.id === "ch-nume") CHD.nume = t.value; if(t.id === "ch-contact") CHD.contact = t.value; });
 document.addEventListener("keydown", e => { if(e.target.id === "ch-text" && e.key === "Enter" && !e.shiftKey){ e.preventDefault(); e.target.form.requestSubmit(); } });
+document.addEventListener("click", async e => { const t = e.target.closest && e.target.closest("[data-ch-diy-ok]"); if(!t) return;
+  CH.step = 9; chSave(); render();
+  const zi = new Date().toISOString().slice(0,10);
+  if(ls.get("mla-diy-zi") !== zi){ ls.set("mla-diy-zi", zi); try{ await store.add("rezolvari", {categorie: CH.cat || "Altele"}); }catch{} }
+});
 document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-ch-ok],[data-ch-cat],[data-ch-oras],[data-ch-grup],[data-ch-reset]"); if(!t) return;
   if(t.hasAttribute("data-ch-reset")){ CH = {step:0}; CHD.text = ""; chSave(); render(); return; }
   if(t.hasAttribute("data-ch-cat")){ CH.cat = t.dataset.chCat; const r = (ESTIMARI[CH.cat]||ESTIMARI.Altele)[0]; if(!CH.min){ CH.min = r[1]; CH.max = r[2]; } CH.step = 2; }
@@ -1623,7 +1668,7 @@ document.addEventListener("submit", async e => { const f = e.target; if(f.id !==
     if(txt.length < 15){ toast("Scrie o propoziție întreagă, ca meseriașul să înțeleagă problema."); return; }
     const er = moderate(txt); if(er){ toast(er); return; }
     const d = diagnosticLocal(txt);
-    CH = {step:1, text:txt, cat:d?d.categorie:"", diag:d?d.diagnostic:"", urg:d?d.urgenta:"normal", min:d?d.pret_min:null, max:d?d.pret_max:null};
+    CH = {diy:d?d.diy:null, step:1, text:txt, cat:d?d.categorie:"", diag:d?d.diagnostic:"", urg:d?d.urgenta:"normal", min:d?d.pret_min:null, max:d?d.pret_max:null};
     chSave(); render(); return;
   }
   const nume = (CHD.nume || $("#ch-nume").value || "").trim(), contact = (CHD.contact || $("#ch-contact").value || "").trim();
@@ -1723,7 +1768,8 @@ function homeView(){
        <a class="door" href="#anunturi"><span class="dic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg></span><b>Anunțuri</b><small>${plural(open,"lucrare caută meseriaș","lucrări caută meseriaș")}</small><span class="go" aria-hidden="true">→</span></a>
        <a class="door alt" href="#meseriasi"><span class="dic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><b>Meseriași</b><small>${plural(S.meseriasi.length,"meseriaș verificat","meseriași verificați")}${urg?` · ${urg} pentru urgențe`:""}</small><span class="go" aria-hidden="true">→</span></a>
      </div>
-     <div class="hstats"><div class="hs"><b>0 lei</b><span>comision, pentru oricine</span></div><div class="hs"><b>${respMedian()}</b><span>până la prima ofertă (median)</span></div>${stat(ORASE.length,"orașe acoperite")}<div class="hs"><b>24/7</b><span>postezi oricând, fără cont</span></div></div>
+     <div class="feat3"><a href="#chat"><span aria-hidden="true">🛠</span><b>Încearcă singur</b><small>${S.rezolvari.length ? S.rezolvari.length + " rezolvate" : "pași siguri, 2 min"}</small></a><a href="#cum-functioneaza" data-to="acord-scris"><span aria-hidden="true">📄</span><b>Acord scris</b><small>în 1 clic</small></a><a href="#contul-meu" data-to="carnet"><span aria-hidden="true">🏠</span><b>Carnetul casei</b><small>garanții, reamintiri</small></a></div>
+     <div class="hstats"><div class="hs"><b>0 lei</b><span>și pentru meseriași: fără plată pe ofertă</span></div><div class="hs"><b>${respMedian()}</b><span>până la prima ofertă (median)</span></div>${stat(ORASE.length,"orașe acoperite")}<div class="hs"><b>24/7</b><span>postezi oricând, fără cont</span></div></div>
      <div class="trust"><span>✓ 0 lei comision</span><span>⚡ prima ofertă în ~${respMedian()}</span><span>📍 ${ORASE.length} orașe</span></div>
      <div class="minis"><a href="#chat">+ Postează o problemă</a><a href="#devino-meserias">Sunt meseriaș</a><a href="#cum-functioneaza">Cum funcționează</a></div>
    </div><div class="hart homeart" aria-hidden="false">${heroFeed()}</div></section>`;
@@ -1992,7 +2038,7 @@ function proForm(){
   const d = ls.get("mla-draft-pro") || {}; pendingPhotos = [];
   const cats = d.categorii || [], orase = d.orase || [];
   return `<form class="formcard quick" id="f-pro" novalidate>
-    <span class="eyebrow">Pentru meseriași · gratuit, fără comision, fără licitații</span>
+    <span class="eyebrow">Gratuit și pentru meseriași: fără plată pe ofertă, fără abonament, fără comision</span>
     <h2>Înscriere în 30 de secunde</h2><p class="lead">Patru câmpuri și ești pe platformă. Primești pe telefon lucrările din orașul tău, iar clientul te sună direct după ce îți alege oferta.</p>
     <ul class="perks"><li>📲 Lucrările vin la tine, nu le cauți</li><li>📞 Contact direct cu clientul, fără intermediar</li><li>🔒 Oferte sigilate: nimeni nu-ți vede prețul</li><li>🌐 Pagină de prezentare cu cod QR, gata de trimis</li></ul>
     <div class="row">
@@ -2063,6 +2109,7 @@ function accountView(){
     <section><h2>Anunțurile mele</h2>
       ${myA.length ? myA.map(a=>{ const offs=S.oferte.filter(o=>o.anuntId===a.id); const nw=offs.filter(o=>T(o)>s && !mine(o)).length; return `<a class="mini" href="#anunt-${esc(a.id)}"><span class="l"><b>${esc(a.titlu)}</b><span class="meta">${esc(a.oras)} · ${cand(T(a))}</span></span><span class="btnrow">${nw?`<span class="chip new">${plural(nw,"ofertă nouă","oferte noi")}</span>`:""}<span class="chip">${plural(offs.length,"ofertă","oferte")}</span>${stareChip(a)}</span></a>`}).join("") : `<div class="empty"><span>Nu ai postat încă nicio problemă.</span><a class="btn signal" href="#chat">Postează o problemă</a></div>`}
     </section>
+    ${carnetBlock()}
     <section><h2>Profilul meu de meseriaș</h2>
       ${pros.length ? `<div class="grid">${pros.map(proCard).join("")}</div>${pros.map(p=>{ const n = nivel(p.id); return `<div class="mini" style="display:grid;gap:8px"><span class="l"><b>${esc(p.nume)}: nivel ${esc(n.name)} · <span class="mono">${n.p} puncte</span></b><span class="meta">${n.next?`Încă ${n.need} puncte până la ${esc(n.next)}.`:"Ai atins nivelul maxim."} ${(()=>{ const iv = invitati(p.id).length; return `<br>Ai adus ${plural(iv,"om","oameni")} pe platformă. Trimite linkul tău: <a href="${esc(refLink(p))}">${esc(refLink(p).replace(/^https?:\/\//,""))}</a> <button type="button" class="btn ghost small" data-copy="${esc(refLink(p))}">Copiază</button> <button type="button" class="btn ghost small" data-qr="${esc(p.id)}">▦ Cod QR</button><span class="qrbox" id="qr-${esc(p.id)}" hidden></span>`; })()} Puncte: +15 pe fiecare om adus cu linkul tău, +2 pe ofertă, +10 pe lucrare câștigată, +4 pe recenzie, +3 pe nota 5 și pe lucrare confirmată, +5 pentru poze și urgențe; −10 pe reclamație nerezolvată.</span></span><div class="prog" role="progressbar" aria-valuenow="${n.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progres spre nivelul următor"><span style="width:${n.pct}%"></span></div></div>`; }).join("")}` : `<div class="empty"><span>Lucrezi într-o meserie? Fă-ți profil și primești aici anunțurile potrivite pentru tine.</span><a class="btn" href="#devino-meserias">Devino meseriaș</a></div>`}
     </section>
@@ -2105,6 +2152,7 @@ function landingView(){
       <div class="step"><span class="num">PASUL 3</span><h3>Alegi și evaluezi</h3><p>Accepți oferta potrivită, iar după lucrare lași o notă care îi ajută pe ceilalți clienți.</p></div>
     </section>
     <section style="display:grid;gap:14px"><span class="eyebrow">Ce primești</span><h2 style="font-size:clamp(24px,3.4vw,34px);max-width:26ch">Descrii o dată. Meseriașii vin la tine cu prețul.</h2>
+      <div class="acordbox" id="acord-scris"><div><b>📄 Acord scris în 1 clic</b><span>Când accepți o ofertă, apeși „Acord scris” și primești un document gata de tipărit sau trimis pe WhatsApp: prețul, termenul, garanția, plata (avans de cel mult 30%, restul la recepție) și ce verifici la final.</span></div><div><b>🛠 Încearcă întâi singur</b><span>Pentru problemele simple și sigure (sifon înfundat, siguranță sărită, presiune mică la centrală) primești în chat 3–5 pași. Dacă merge, n-ai plătit nimic.</span></div><div><b>🏠 Carnetul casei</b><span>În Contul meu păstrezi garanțiile lucrărilor și primești reamintiri: verificarea gazului la 2 ani, revizia centralei, coșul de fum, aerul condiționat.</span></div></div>
       <div class="lsteps six" aria-label="Ce primești">
         <div class="step"><h3>⚖ Oferte puse una lângă alta</h3><p>Preț, notă, garanție și timp de răspuns într-un singur tabel, cu cea mai bună alegere evidențiată.</p></div>
         <div class="step"><h3>✓ Preț verificat</h3><p>Fiecare ofertă e comparată automat cu prețurile obișnuite din categorie, ca să știi dacă e corectă.</p></div>
@@ -2205,7 +2253,7 @@ function offerCard(o, a, client, closed){
     ${sealed ? "" : `<p>${esc(o.mesaj)}</p>`}
     ${claimBlock(o, client)}
     ${o.status==="acceptata" && client && m ? `<div class="okbox"><span class="disc" style="border:0;padding:0">Sfat: stabiliți în scris prețul final, termenul și garanția înainte de începerea lucrării și cereți factură sau chitanță.</span><b>✓ Ai ales oferta. Vorbește direct cu ${esc(m.nume)}:</b>${contactBtns(m.telefon, "Bună ziua! Am acceptat oferta dvs. pe Meșteri la Ușă pentru „"+a.titlu+"”.")}</div>`:""}
-    <div class="btnrow">${m?`<a class="btn ghost small" href="#meserias-${esc(m.id)}">Vezi profilul</a>`:""}
+    <div class="btnrow">${m?`<a class="btn ghost small" href="#meserias-${esc(m.id)}">Vezi profilul</a>`:""}${o.status==="acceptata" && party ? `<button type="button" class="btn small" data-acord="${esc(o.id)}">📄 Acord scris</button>`:""}
       ${client && !closed && !readOnly ? `<button type="button" class="btn small" data-accept="${esc(o.id)}">Acceptă oferta</button>`:""}
       ${mine(o) && o.status!=="acceptata" && !readOnly ? `<button type="button" class="btn ghost small danger" data-withdraw="${esc(o.id)}">Retrage oferta</button>`:""}</div>
     ${party && !readOnly ? `<div class="chat"><span class="section-h">Mesaje${msgs.length?` (${msgs.length})`:""}</span>
@@ -2487,6 +2535,79 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#mnav")?.hidden) menu(false); });
 window.addEventListener("hashchange", () => menu(false));
+
+/* ===== acord scris ===== */
+const RECEPTIE = {
+  "Instalații sanitare":["După 10 minute de funcționare nu picură nimic la racorduri","Apa caldă și cea rece merg corect","Scurgerea se face repede, fără gâlgâit"],
+  "Electrice":["Toate prizele, întrerupătoarele și corpurile lucrate funcționează","Siguranța nu sare când pornesc aparatele","Nu au rămas fire neizolate la vedere, iar circuitele din tablou sunt etichetate"],
+  "Centrale și climatizare":["Aparatul pornește și încălzește sau răcește","La centrală, presiunea e între 1 și 2 bar","Nu sunt scurgeri de apă și nu miroase a gaz","Am primit fișa de service sau buletinul de verificare"],
+  "Construcții și renovări":["Suprafețele sunt drepte, fără fisuri","Rosturile sunt uniforme","Molozul a fost evacuat","Am primit lista materialelor folosite"],
+  "Zugrăveli și finisaje":["Culoarea e uniformă, fără pete sau dungi","Muchiile și colțurile sunt drepte","Prizele, pervazurile și mobila au rămas curate"],
+  "Tâmplărie și mobilă":["Ușile, geamurile și sertarele se închid ușor, fără frecare","Nu trage curent pe la garnituri","Piesele sunt prinse ferm, fără joc"],
+  "Acoperișuri":["Nu mai intră apă după prima ploaie","Jgheaburile au pantă și se scurg","Resturile au fost strânse din curte"],
+  "Electrocasnice":["Aparatul a mers un ciclu complet fără eroare","Nu curge apă și nu face zgomote noi","Am primit piesa veche înapoi, dacă am cerut"],
+};
+function acordHtml(o){
+  const a = S.anunturi.find(x=>x.id===o.anuntId) || {}, m = S.meseriasi.find(x=>x.id===o.meseriasId) || {};
+  const pret = Number(o.pret)||0, avans = Math.floor(pret*0.3), zi = d => new Date(d).toLocaleDateString("ro-RO");
+  const gz = Number(o.garantieZile)||0, start = o.acceptataLa || T(o) || Date.now();
+  const rec = [...(RECEPTIE[a.categorie] || ["Lucrarea corespunde cu ce s-a stabilit","Totul funcționează după probă","Locul a rămas curat"]), "Am primit factură sau chitanță pentru suma plătită"];
+  return `<div class="acordwrap" role="dialog" aria-modal="true" aria-label="Acord scris"><div class="acord">
+    <div class="acord-actions"><button type="button" class="btn signal small" data-acord-print>🖨 Tipărește sau salvează PDF</button><a class="btn small wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(acordText(o, a, m))}">Trimite pe WhatsApp</a><button type="button" class="btn ghost small" data-acord-close>Închide</button></div>
+    <h1>Acord pentru lucrare</h1><p class="meta">Nr. ${esc(String(o.id).slice(-8).toUpperCase())} · ${zi(start)} · prin Meșteri la Ușă</p>
+    <table><tr><th>Client</th><td>${esc(a.autorNume||"")}${a.contact?` · ${esc(a.contact)}`:""}</td></tr>
+      <tr><th>Meseriaș</th><td>${esc(o.meseriasNume||m.nume||"")}${m.telefon?` · ${esc(m.telefon)}`:""}</td></tr>
+      <tr><th>Lucrarea</th><td><b>${esc(a.titlu||"")}</b><br>${esc(a.descriere||"")}</td></tr>
+      <tr><th>Adresa</th><td>${esc(a.oras||"")}${a.zona?", "+esc(a.zona):""} <span class="fill">(strada și numărul: ......................................)</span></td></tr>
+      <tr><th>Preț manoperă</th><td><b>${lei(pret)}</b>${o.mesaj?`<br><span class="meta">Ce include: ${esc(o.mesaj)}</span>`:""}</td></tr>
+      <tr><th>Termen</th><td>${esc(o.termen||"de stabilit")}</td></tr>
+      <tr><th>Garanție</th><td>${gz ? `${esc(garLabel(gz))} pentru manoperă, până la ${zi(start + gz*24*H)}` : "Fără garanție declarată"}</td></tr>
+      <tr><th>Plata</th><td>Avans de cel mult 30% (${lei(avans)}), restul de ${lei(pret-avans)} la recepție, după verificarea de mai jos. Pentru suma plătită se emite factură sau chitanță.</td></tr></table>
+    <h2>La recepție verificăm împreună</h2><ul class="chk">${rec.map((x,i)=>`<li><label><input type="checkbox"> ${esc(x)}</label></li>`).join("")}</ul>
+    <h2>Poze înainte și după</h2><div class="pz">${["Înainte","După"].map(k=>`<label class="pzb"><input type="file" accept="image/*" data-acord-poza hidden><span>📷 ${k}<small>Apasă ca să adaugi poza. Rămâne doar în acest document.</small></span></label>`).join("")}</div>
+    <p class="meta">Materialele se plătesc separat, pe bon, dacă nu s-a stabilit altfel. Orice lucrare în plus se stabilește în scris înainte de a începe.</p>
+    <div class="sign"><div>Client<br><span></span></div><div>Meseriaș<br><span></span></div></div>
+    <p class="meta small">Model orientativ, completat automat din ofertă. Meșteri la Ușă nu este parte la acord.</p>
+  </div></div>`;
+}
+const acordText = (o, a, m) => `Acord lucrare: ${a.titlu||""}\nPreț manoperă: ${lei(o.pret)}\nTermen: ${o.termen||"de stabilit"}\nGaranție: ${Number(o.garantieZile)?garLabel(o.garantieZile):"fără"}\nPlata: avans max. 30% (${lei(Math.floor((Number(o.pret)||0)*.3))}), restul la recepție, cu factură/chitanță.\nMeseriaș: ${o.meseriasNume||""}\nClient: ${a.autorNume||""}`;
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-acord],[data-acord-close],[data-acord-print]"); if(!t) return;
+  if(t.hasAttribute("data-acord")){ const o = S.oferte.find(x=>x.id===t.dataset.acord); if(!o) return; document.querySelector(".acordwrap")?.remove(); document.body.insertAdjacentHTML("beforeend", acordHtml(o)); document.documentElement.classList.add("noscroll"); document.querySelector("[data-acord-print]")?.focus(); return; }
+  if(t.hasAttribute("data-acord-print")){ window.print(); return; }
+  document.querySelector(".acordwrap")?.remove(); document.documentElement.classList.remove("noscroll");
+});
+document.addEventListener("change", e => { const t = e.target; if(!t.hasAttribute || !t.hasAttribute("data-acord-poza") || !t.files[0]) return; const r = new FileReader(); r.onload = () => { const lb = t.closest(".pzb"); lb.querySelector("img")?.remove(); const im = new Image(); im.src = r.result; im.alt = ""; lb.appendChild(im); lb.classList.add("has"); }; r.readAsDataURL(t.files[0]); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && document.querySelector(".acordwrap")){ document.querySelector(".acordwrap").remove(); document.documentElement.classList.remove("noscroll"); } });
+document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("a[data-to]"); if(!t) return; const id = t.dataset.to; setTimeout(() => document.getElementById(id)?.scrollIntoView({behavior:"smooth", block:"start"}), 350); });
+
+/* ===== carnetul casei ===== */
+const REAMINTIRI = [
+  ["gaz","Verificarea instalației de gaz și a centralei","obligatorie la 2 ani",24,"Am nevoie de verificarea tehnică periodică a instalației de gaz și a centralei (cea obligatorie la 2 ani)."],
+  ["rev","Revizia centralei","recomandată anual, înainte de iarnă",12,"Vreau revizia anuală a centralei termice: curățare, verificare presiune și arzător."],
+  ["cos","Curățarea coșului de fum","anual, dacă ai sobă, șemineu sau centrală pe lemne",12,"Am nevoie de curățarea coșului de fum."],
+  ["ac","Igienizarea aerului condiționat","anual, primăvara",12,"Vreau igienizarea aparatului de aer condiționat: filtre, vaporizator și unitatea exterioară."],
+];
+const carnet = () => ls.get("mla-carnet") || {};
+const addMonths = (iso, n) => { const d = new Date(iso); d.setMonth(d.getMonth() + n); return d.getTime(); };
+function carnetDue(){ const c = carnet(); return REAMINTIRI.filter(r => c[r[0]] && addMonths(c[r[0]], r[3]) - Date.now() < 30*24*H).length; }
+function carnetBlock(){
+  const c = carnet(), zi = d => new Date(d).toLocaleDateString("ro-RO"), now = Date.now();
+  const ids = new Set(myAnunturi().map(a=>a.id));
+  const gar = S.oferte.filter(o => o.status==="acceptata" && ids.has(o.anuntId)).map(o => { const a = S.anunturi.find(x=>x.id===o.anuntId) || {}; const end = (o.acceptataLa||T(o)||now) + (Number(o.garantieZile)||0)*24*H; return {o, a, end}; }).sort((x,y)=>y.end-x.end);
+  return `<section id="carnet"><h2>🏠 Carnetul casei</h2><p class="meta" style="margin:-6px 0 0">Garanțiile lucrărilor tale și reamintiri pentru verificările casei. Rămân în acest telefon.</p>
+    <div class="carnet">
+    ${gar.length ? gar.map(g => { const left = Math.ceil((g.end - now)/(24*H)), on = Number(g.o.garantieZile) && left > 0;
+      return `<div class="cr ${on?"ok":""}"><span class="ci" aria-hidden="true">🛡</span><span class="l"><b>${esc(g.a.titlu||"Lucrare")}</b><span class="meta">${esc(g.o.meseriasNume)} · ${lei(g.o.pret)} · ${Number(g.o.garantieZile) ? (on ? `garanție până la ${zi(g.end)} (încă ${left} zile)` : `garanția a expirat pe ${zi(g.end)}`) : "fără garanție"}</span></span><span class="cbtns"><a class="btn ghost small" href="#anunt-${esc(g.a.id)}">Vezi</a><button type="button" class="btn ghost small" data-acord="${esc(g.o.id)}">📄 Acord</button></span></div>`; }).join("")
+      : `<div class="cr"><span class="ci" aria-hidden="true">🛡</span><span class="l"><b>Garanțiile apar aici singure</b><span class="meta">Când accepți o ofertă, lucrarea intră în carnet cu garanția și data la care expiră.</span></span></div>`}
+    ${REAMINTIRI.map(r => { const last = c[r[0]], next = last ? addMonths(last, r[3]) : null, due = next && next - now < 30*24*H;
+      return `<div class="cr ${due?"due":""}"><span class="ci" aria-hidden="true">${due?"⏰":"🗓"}</span><span class="l"><b>${esc(r[1])}</b><span class="meta">${esc(r[2])}${next ? ` · următoarea: <b>${zi(next)}</b>${due ? (next < now ? " (a trecut termenul)" : " (în curând)") : ""}` : ""}</span>
+        <label class="cdate">Ultima dată făcută <input type="date" data-carnet="${r[0]}" value="${esc(last||"")}" max="${new Date().toISOString().slice(0,10)}"></label></span>
+        ${due ? `<button type="button" class="btn signal small" data-carnet-ask="${r[0]}">Cere oferte acum</button>` : ""}</div>`; }).join("")}
+    </div></section>`;
+}
+document.addEventListener("change", e => { const t = e.target; if(!t.dataset || !t.dataset.carnet) return; const c = carnet(); if(t.value) c[t.dataset.carnet] = t.value; else delete c[t.dataset.carnet]; ls.set("mla-carnet", c); render(); toast("Salvat în carnetul casei."); });
+document.addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-carnet-ask]"); if(!t) return; const r = REAMINTIRI.find(x=>x[0]===t.dataset.carnetAsk); if(!r) return; CH = {step:0}; chSave(); CHD.text = r[4]; location.hash = "chat"; });
 function nearestCity(lon, lat){ let best = null, bd = 1e9; for(const [c,[x,y]] of Object.entries(GEO)){ const d = (x-lon)**2*0.5 + (y-lat)**2; if(d < bd){ bd = d; best = c; } } return bd < 1.2 ? best : null; }
 function detectCity(cb){
   if(!navigator.geolocation){ toast("Browserul nu poate afla locația."); return; }
