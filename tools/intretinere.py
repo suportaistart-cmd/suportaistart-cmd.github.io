@@ -7,7 +7,7 @@ import json, os, re, time, datetime, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = os.path.join(ROOT, "config.js"); BACKUP = os.path.join(ROOT, "data.json")
 API = "https://jsonblob.com/api/jsonBlob"
-COLS = ["anunturi", "meseriasi", "oferte", "recenzii", "mesaje", "reclame"]
+COLS = ["anunturi", "meseriasi", "oferte", "recenzii", "mesaje", "reclame", "rezolvari"]
 H = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "mesteri-la-usa-intretinere"}
 DAY = 864e5; now = time.time() * 1000
 
